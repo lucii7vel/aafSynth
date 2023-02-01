@@ -27,3 +27,5 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+mainClassName = "aliensarray.fo.aaf.editor.AafEditor"

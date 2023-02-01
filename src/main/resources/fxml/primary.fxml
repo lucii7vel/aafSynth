@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="aliensarray.fo.aaf.editor.controller.PrimaryStageController">
+
+    <top>
+        <MenuBar>
+            <Menu text="%ui.menu.file">
+                <items>
+                    <MenuItem text="%ui.menu.file.open"/>
+                </items>
+            </Menu>
+        </MenuBar>
+    </top>
+
+</BorderPane>
