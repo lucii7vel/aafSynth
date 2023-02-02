@@ -11,6 +11,8 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
+import java.util.function.Consumer;
+
 /**
  * Cell which represents one pixel
  * @author lucii7vel
@@ -25,6 +27,7 @@ public class PixelCell extends Pane{
     }
 
     public PixelCell(){
+
         this.colorProperty = new ReadOnlyObjectWrapper<>();
 
         this.colorProperty.addListener((obs, oldVal, newVal) -> {
@@ -38,8 +41,8 @@ public class PixelCell extends Pane{
 
     }
 
-    public void setOnMouseClick(EventHandler<MouseEvent> clickHandler){
-        this.clickHandler = clickHandler;
+    public void setOnMouseClick(Consumer<PixelCell> clickHandler){
+        this.clickHandler = event -> clickHandler.accept(this);
     }
 
     public void setColor(Color color){
