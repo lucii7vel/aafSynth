@@ -6,4 +6,6 @@ public class Styles{
 
     public static final String CONTROLS = "/style/controls.css";
 
+    public static final String CLASS_APP_BACKGROUND = "app-background";
+
 }
