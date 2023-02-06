@@ -2,11 +2,12 @@ package aliensarray.fo.aaf.editor.control;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.scene.Node;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 
@@ -15,7 +16,7 @@ public class PixelPane extends VBox{
     private final ReadOnlyObjectWrapper<Integer> pixelWidthProperty;
     private final ReadOnlyObjectWrapper<Integer> pixelHeightProperty;
 
-    private Consumer<PixelCell> onClickHandler;
+    private BiConsumer<MouseEvent, PixelCell> onClickHandler;
 
     private final Supplier<PixelCell> cellFactory;
 
@@ -69,7 +70,7 @@ public class PixelPane extends VBox{
         throw new UnsupportedOperationException();
     }
 
-    public void setOnMouseClick(Consumer<PixelCell> onClickHandler){
+    public void setOnMouseClick(BiConsumer<MouseEvent, PixelCell> onClickHandler){
         this.onClickHandler = onClickHandler;
     }
 
