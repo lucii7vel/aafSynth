@@ -1,5 +1,6 @@
 package aliensarray.fo.aaf.editor.app;
 
+import javafx.scene.image.Image;
 import javafx.scene.image.PixelReader;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
@@ -8,7 +9,7 @@ public class ImageResampler{
 
     private ImageResampler(){}
 
-    public static WritableImage resample(WritableImage image, int scale){
+    public static WritableImage resample(Image image, int scale){
 
         int newWidth = (int)image.getWidth()*scale;
         int newHeight = (int)image.getHeight()*scale;
