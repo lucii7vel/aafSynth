@@ -9,10 +9,10 @@ public class ImageResampler{
 
     private ImageResampler(){}
 
-    public static WritableImage resample(Image image, int scale){
+    public static WritableImage resample(Image image, float scale){
 
-        int newWidth = (int)image.getWidth()*scale;
-        int newHeight = (int)image.getHeight()*scale;
+        int newWidth = (int)Math.round(image.getWidth()*scale);
+        int newHeight = (int)Math.round(image.getHeight()*scale);
 
         WritableImage resampled = new WritableImage(newWidth, newHeight);
         PixelReader sourcePixelReader = image.getPixelReader();
@@ -20,7 +20,7 @@ public class ImageResampler{
 
         for(int y = 0; y < newHeight; y++){
             for(int x = 0; x < newWidth; x++){
-                pixelWriter.setArgb(x, y, sourcePixelReader.getArgb(x/scale, y/scale));
+                pixelWriter.setArgb(x, y, sourcePixelReader.getArgb((int)(x/scale), (int)(y/scale)));
             }
         }
 
