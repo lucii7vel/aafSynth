@@ -1,12 +1,14 @@
 package aliensarray.fo.aaf.editor.controller;
 
-import javafx.beans.property.ReadOnlyObjectProperty;
-import javafx.beans.property.ReadOnlyObjectWrapper;
+import aliensarray.fo.aaf.editor.app.AppContext;
 import javafx.event.ActionEvent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -14,11 +16,8 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     private final Supplier<Stage> ownerSupplier;
 
-    private final ReadOnlyObjectWrapper<File> openedFileProperty;
-
     public DefaultMenuActionsExecutor(Supplier<Stage> ownerSupplier){
         this.ownerSupplier = ownerSupplier;
-        this.openedFileProperty = new ReadOnlyObjectWrapper<>();
     }
 
     @Override
@@ -26,13 +25,16 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("AAF Font", "*.aaf"));
-        Optional<File> file = Optional.ofNullable(fileChooser.showOpenDialog(ownerSupplier.get()));
-        file.ifPresent(openedFileProperty::setValue);
+        Optional<File> fileOpt = Optional.ofNullable(fileChooser.showOpenDialog(ownerSupplier.get()));
+        fileOpt.ifPresent(file -> {
+            try{
+                AppContext.setEditingFileRaw(file);
+                ownerSupplier.get().setTitle(file.getName());
+            }catch(IOException e){
+                new Alert(Alert.AlertType.ERROR, "", ButtonType.OK).showAndWait();
+            }
+        });
 
-    }
-
-    public ReadOnlyObjectProperty<File> openedFileProperty(){
-        return openedFileProperty.getReadOnlyProperty();
     }
 
 }
