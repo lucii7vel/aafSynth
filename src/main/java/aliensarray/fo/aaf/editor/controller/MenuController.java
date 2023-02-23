@@ -1,0 +1,20 @@
+package aliensarray.fo.aaf.editor.controller;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.MenuItem;
+
+public class MenuController{
+
+    @FXML private MenuItem openFileItem;
+
+    private MenuActionsExecutor actionsExecutor;
+
+    public void setMenuActionsExecutor(MenuActionsExecutor actionsExecutor){
+
+        this.actionsExecutor = actionsExecutor;
+
+        openFileItem.setOnAction(actionsExecutor::openFile);
+
+    }
+
+}
