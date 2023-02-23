@@ -1,0 +1,17 @@
+.color-button:hover{
+    -fx-border-color: #4979bc;
+}
+
+.info-label{
+    -fx-font-weight: 700;
+}
+
+.color-present{
+    -fx-border-color: BLACK;
+}
+
+.symbol-table-button{
+    -fx-border-radius: 0px;
+    -fx-border-color: BLACK;
+    -fx-text-fill: -text-color;
+}

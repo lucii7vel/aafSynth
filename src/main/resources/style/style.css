@@ -1,0 +1,38 @@
+.app-background{
+    -fx-background-color: -background-color;
+}
+
+.app-control{
+    -fx-background-color: -control-background;
+}
+
+.edit-area{
+    -fx-background-color: -edit-area-background;
+}
+
+.label{
+    -fx-text-fill: -text-color;
+}
+
+.text{
+    -fx-text-fill: -text-color;
+}
+
+.control .text{
+    -fx-text-fill: -text-color;
+}
+
+.combo-box{
+    -fx-background-color: -control-background;
+}
+
+.symbol-table-button{
+    -fx-background-color: -control-background;
+}
+
+.app-control-group{
+    -fx-background-color: -control-background;
+    -fx-border-color: BLACK;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
