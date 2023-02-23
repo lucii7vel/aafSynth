@@ -33,7 +33,7 @@ public class AafEditor extends Application{
 
             Scene scene = new Scene(root, DEFAULT_STAGE_WIDTH, DEFAULT_STAGE_HEIGHT);
             primaryStage.setScene(scene);
-            primaryStage.setResizable(false);
+            primaryStage.setMinWidth(600);
             primaryStage.show();
 
         }catch(IOException e){
