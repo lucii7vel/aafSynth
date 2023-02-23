@@ -126,8 +126,6 @@ public class PrimaryStageController{
         });
 
         imageView.setOnMouseClicked(e -> {
-            System.out.printf("Selected point (%d, %d)\n", xTranslator.trans((int)e.getX()),
-                    yTranslator.trans((int)e.getY()));
             if(!e.getButton().equals(MouseButton.PRIMARY) && !e.getButton().equals(MouseButton.SECONDARY))
                 return;
             Color drawColor = e.getButton().equals(MouseButton.PRIMARY) ? colorPalettePane.colorProperty().get()
