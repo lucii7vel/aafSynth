@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml" stylesheets="/style/controls.css,/style/style.css"
+            fx:controller="aliensarray.fo.aaf.editor.controller.MenuController">
+    <MenuBar AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" styleClass="app-control">
+        <Menu text="%ui.menu.file">
+            <items>
+                <MenuItem text="%ui.menu.file.open" fx:id="openFileItem"/>
+            </items>
+        </Menu>
+    </MenuBar>
+</AnchorPane>
