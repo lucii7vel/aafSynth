@@ -27,3 +27,8 @@
 .scroll-bar. track{
     -fx-background-color: red;
 }
+
+.combo-box .combo-box-popup .list-cell{
+    -fx-background-color: -control-background;
+    -fx-text-fill: -text-color;
+}
