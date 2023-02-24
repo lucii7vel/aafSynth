@@ -48,4 +48,8 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
         throw new UnsupportedOperationException();
     }
 
+    @Override
+    public void saveFileAs(ActionEvent event){
+        throw new UnsupportedOperationException();
+    }
 }
