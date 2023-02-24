@@ -60,7 +60,7 @@
                         <HBox alignment="BASELINE_LEFT" spacing="10" styleClass="app-control-group">
                             <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
                             <Label text="%ui.tool.color.palette" styleClass="info-label"/>
-                            <HBox fx:id="palettePlaceholder" style="-fx-border-color: red"/>
+                            <HBox fx:id="palettePlaceholder"/>
                         </HBox>
                     </HBox>
                 </VBox>

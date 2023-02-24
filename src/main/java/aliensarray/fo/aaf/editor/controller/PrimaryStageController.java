@@ -103,7 +103,6 @@ public class PrimaryStageController{
         colorPalettePane.secondaryColorProperty().addListener((obs, oldVal, newVal) -> colorPresent.accept(secondaryColorPresentation, newVal));
         colorPresent.accept(primaryColorPresentation, colorPalettePane.colorProperty().get());
         colorPresent.accept(secondaryColorPresentation, colorPalettePane.secondaryColorProperty().get());
-        colorPalettePane.setStyle("-fx-border-color: yellow");
         palettePlaceholder.getChildren().add(colorPalettePane);
 
         codePageSelector.getItems().addAll(Charset.availableCharsets().values());
