@@ -130,8 +130,14 @@ public class PrimaryStageController{
                 return;
             Color drawColor = e.getButton().equals(MouseButton.PRIMARY) ? colorPalettePane.colorProperty().get()
                     : colorPalettePane.secondaryColorProperty().get();
-            editImageOriginal.get().getPixelWriter().setColor(xTranslator.trans((int)e.getX()), yTranslator.trans((int)e.getY()), drawColor);
+
+            int x = xTranslator.trans((int)e.getX());
+            int y = yTranslator.trans((int)e.getY());
+
+            editImageOriginal.get().getPixelWriter().setColor(x, y, drawColor);
             imageView.setImage(ImageResampler.resample(editImageOriginal.get(), (float)editAreaScaleProperty.get()));
+            AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get())
+                    .update(x, y, (byte)ColorPalette.colorToNumb(drawColor));
         });
 
         charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
