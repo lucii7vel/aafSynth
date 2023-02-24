@@ -28,6 +28,10 @@
     -fx-background-color: red;
 }
 
+.combo-box .list-cell{
+    -fx-text-fill: -text-color;
+}
+
 .combo-box .combo-box-popup .list-cell{
     -fx-background-color: -control-background;
     -fx-text-fill: -text-color;
