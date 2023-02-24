@@ -7,6 +7,7 @@ public class MenuController{
 
     @FXML private MenuItem openFileItem;
     @FXML private MenuItem saveFileItem;
+    @FXML private MenuItem saveFileAsItem;
 
     private MenuActionsExecutor actionsExecutor;
 
@@ -16,6 +17,7 @@ public class MenuController{
 
         openFileItem.setOnAction(actionsExecutor::openFile);
         openFileItem.setOnAction(actionsExecutor::saveFile);
+        saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
     }
 
