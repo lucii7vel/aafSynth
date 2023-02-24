@@ -15,3 +15,15 @@
     -fx-border-color: BLACK;
     -fx-text-fill: -text-color;
 }
+
+.scroll-bar{
+    -fx-background-color: -control-background;
+}
+
+.scroll-bar .thumb{
+    -fx-background-color: -control-secondary-color;
+}
+
+.scroll-bar. track{
+    -fx-background-color: red;
+}
