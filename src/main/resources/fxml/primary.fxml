@@ -51,7 +51,7 @@
                         <GridPane hgap="10" vgap="10" styleClass="app-control-group">
                             <padding><Insets bottom="10" left="10" top="10" right="10"/></padding>
                             <Label text="%ui.menu.tool.color.primary" styleClass="info-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                            <HBox fx:id="primaryColorPresentation" styleClass="color-present" style="-fx-border-color: red" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="25" prefHeight="25"/>
+                            <HBox fx:id="primaryColorPresentation" styleClass="color-present" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="25" prefHeight="25"/>
                             <Label text="%ui.menu.tool.color.secondary" styleClass="info-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                             <HBox fx:id="secondaryColorPresentation" styleClass="color-present" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="25" prefHeight="25"/>
                         </GridPane>
