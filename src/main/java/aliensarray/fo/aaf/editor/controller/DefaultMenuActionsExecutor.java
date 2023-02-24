@@ -23,7 +23,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
     private FileChooser createFileChooser(){
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("AAF Font", "*.aaf"));
-        return new FileChooser();
+        return fileChooser;
     }
 
     @Override
