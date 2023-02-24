@@ -9,6 +9,7 @@
     <MenuBar AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" styleClass="app-control">
         <Menu text="%ui.menu.file">
             <MenuItem text="%ui.menu.file.open" fx:id="openFileItem"/>
+            <MenuItem text="%ui.menu.file.save" fx:id="saveFileItem"/>
         </Menu>
     </MenuBar>
 </AnchorPane>
