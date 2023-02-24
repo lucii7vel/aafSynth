@@ -1,5 +1,5 @@
 .color-button:hover{
-    -fx-border-color: #4979bc;
+    -fx-scale-z: 1;
 }
 
 .info-label{
