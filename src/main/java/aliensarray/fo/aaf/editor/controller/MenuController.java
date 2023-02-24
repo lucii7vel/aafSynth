@@ -6,6 +6,7 @@ import javafx.scene.control.MenuItem;
 public class MenuController{
 
     @FXML private MenuItem openFileItem;
+    @FXML private MenuItem saveFileItem;
 
     private MenuActionsExecutor actionsExecutor;
 
@@ -14,6 +15,7 @@ public class MenuController{
         this.actionsExecutor = actionsExecutor;
 
         openFileItem.setOnAction(actionsExecutor::openFile);
+        openFileItem.setOnAction(actionsExecutor::saveFile);
 
     }
 
