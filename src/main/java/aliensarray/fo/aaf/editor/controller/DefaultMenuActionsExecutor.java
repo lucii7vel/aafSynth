@@ -37,4 +37,9 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     }
 
+    @Override
+    public void saveFile(ActionEvent event){
+        throw new UnsupportedOperationException();
+    }
+
 }

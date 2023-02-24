@@ -9,5 +9,6 @@ import javafx.event.ActionEvent;
 public interface MenuActionsExecutor{
 
     void openFile(ActionEvent event);
+    void saveFile(ActionEvent event);
 
 }
