@@ -8,8 +8,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
 public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
@@ -44,7 +46,15 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
     }
 
     private void saveFile(File file){
-        throw new UnsupportedOperationException();
+
+        try(FileOutputStream fileOs = new FileOutputStream(file)){
+            fileOs.write(AppContext.getEditingFile().getBytes());
+        }catch(IOException e){
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, ResourceBundle.getBundle("strings").getString("ui.messages.error.io.exception"), ButtonType.OK)
+                    .showAndWait();
+        }
+
     }
 
     @Override
