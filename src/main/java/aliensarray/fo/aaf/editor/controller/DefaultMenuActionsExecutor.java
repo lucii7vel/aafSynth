@@ -43,6 +43,10 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     }
 
+    private void saveFile(File file){
+        throw new UnsupportedOperationException();
+    }
+
     @Override
     public void saveFile(ActionEvent event){
         throw new UnsupportedOperationException();
@@ -50,6 +54,11 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     @Override
     public void saveFileAs(ActionEvent event){
-        throw new UnsupportedOperationException();
+
+        FileChooser fileChooser = createFileChooser();
+
+        Optional<File> fileOpt = Optional.ofNullable(fileChooser.showSaveDialog(ownerSupplier.get()));
+        fileOpt.ifPresent(this::saveFile);
+
     }
 }
