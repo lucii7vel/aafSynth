@@ -32,3 +32,11 @@
     -fx-background-color: -control-background;
     -fx-text-fill: -text-color;
 }
+
+.menu-item{
+    -fx-background-color: -control-background;
+}
+
+.context-menu{
+    -fx-background-color: -control-background;
+}
