@@ -10,6 +10,7 @@
         <Menu text="%ui.menu.file">
             <MenuItem text="%ui.menu.file.open" fx:id="openFileItem"/>
             <MenuItem text="%ui.menu.file.save" fx:id="saveFileItem"/>
+            <MenuItem text="%ui.menu.file.save.as" fx:id="saveFileAsItem"/>
         </Menu>
     </MenuBar>
 </AnchorPane>
