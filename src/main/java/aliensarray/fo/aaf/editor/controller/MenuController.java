@@ -16,7 +16,7 @@ public class MenuController{
         this.actionsExecutor = actionsExecutor;
 
         openFileItem.setOnAction(actionsExecutor::openFile);
-        openFileItem.setOnAction(actionsExecutor::saveFile);
+        saveFileItem.setOnAction(actionsExecutor::saveFile);
         saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
     }
