@@ -92,7 +92,7 @@
             <ScrollPane fx:id="charsetPaneArea" visible="false">
                 <CharsetPane fx:id="charsetPane" styleClass="app-background" alignment="CENTER"/>
             </ScrollPane>
-            <fx:include source="symbol_desc_options.fxml"/>
+            <fx:include source="symbol_desc_options.fxml" fx:id="symbolDescOptions"/>
         </VBox>
     </right>
 

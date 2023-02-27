@@ -1,5 +1,6 @@
 package aliensarray.fo.aaf.editor.controller;
 
+import aliensarray.fo.aaf.SymbolDescription;
 import aliensarray.fo.aaf.editor.app.AppContext;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
 import aliensarray.fo.aaf.editor.app.ImageResampler;
@@ -53,6 +54,8 @@ public class PrimaryStageController{
     @FXML private ComboBox<Charset> codePageSelector;
     @FXML private ScrollPane charsetPaneArea;
     @FXML private CharsetPane charsetPane;
+
+    @FXML private SymbolDescOptionsController symbolDescOptionsController;
 
     private final ObjectProperty<WritableImage> editImageOriginal;
     private PointTranslator xTranslator;
@@ -143,12 +146,19 @@ public class PrimaryStageController{
         });
 
         charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if(newVal!=null)
+            if(newVal!=null){
                 editImageOriginal.set(
                         ImageGenerator.get(
                                 AppContext.getEditingFile().getDescriptions().get(newVal),
                                 AppContext.getEditingFile().getGlyphs().get(newVal)
                         ));
+
+                Optional.ofNullable(AppContext.getEditingFile()).ifPresent(file -> {
+                    SymbolDescription desc = file.getDescriptions().get(newVal);
+                    symbolDescOptionsController.widthProperty().set((int)desc.getWidth());
+                    symbolDescOptionsController.heightProperty().set((int)desc.getHeight());
+                });
+            }
         });
 
     }
