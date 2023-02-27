@@ -7,7 +7,7 @@
             xmlns:fx="http://javafx.com/fxml" stylesheets="/style/controls.css,/style/style.css"
             fx:controller="aliensarray.fo.aaf.editor.controller.MenuController">
     <MenuBar AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" styleClass="app-control">
-        <Menu text="%ui.menu.file">
+        <Menu text="%ui.menu.file" fx:id="fileMenu">
             <MenuItem text="%ui.menu.file.open" fx:id="openFileItem"/>
             <MenuItem text="%ui.menu.file.save" fx:id="saveFileItem"/>
             <MenuItem text="%ui.menu.file.save.as" fx:id="saveFileAsItem"/>
