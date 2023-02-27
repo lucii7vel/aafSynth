@@ -44,3 +44,12 @@
 .context-menu{
     -fx-background-color: -control-background;
 }
+
+.combo-box .text-input{
+    -fx-background-color: -control-secondary-color;
+    -fx-text-fill: -text-color;
+}
+
+.combo-box .list-view{
+    -fx-background-color: -control-background;
+}
