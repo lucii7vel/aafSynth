@@ -42,6 +42,11 @@ public class ColorPalettePane extends HBox{
 
         colors.stream().map(buttonFactory).forEach(super.getChildren()::add);
 
+        if(!colors.isEmpty()){
+            colorProperty.set(colors.get(0));
+            secondaryColorProperty.set(colors.get(colors.size() - 1));
+        }
+
     }
 
     public ReadOnlyObjectProperty<Color> colorProperty(){
