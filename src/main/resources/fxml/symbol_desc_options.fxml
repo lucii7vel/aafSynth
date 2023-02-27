@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import aliensarray.fo.aaf.editor.control.IntegerField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml" hgap="5" vgap="10"
+          fx:controller="aliensarray.fo.aaf.editor.controller.SymbolDescOptionsController">
+
+    <padding>
+        <Insets top="10" bottom="10" left="10" right="10"/>
+    </padding>
+
+    <Label styleClass="info-label" text="%ui.labels.input.width" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <Label styleClass="info-label" text="%ui.labels.input.height" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+</GridPane>
