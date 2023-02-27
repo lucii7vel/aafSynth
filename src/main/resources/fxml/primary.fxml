@@ -5,6 +5,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
+<?import org.controlsfx.control.SearchableComboBox?>
 <BorderPane xmlns="http://javafx.com/javafx" stylesheets="/style/controls.css,/style/style.css"
             xmlns:fx="http://javafx.com/fxml" fx:id="rootPane" styleClass="app-background"
             fx:controller="aliensarray.fo.aaf.editor.controller.PrimaryStageController" minWidth="600">
@@ -86,7 +87,7 @@
             </AnchorPane>
             <HBox spacing="10" alignment="BASELINE_LEFT">
                 <Label text="%ui.tool.symbols.code_page" styleClass="info-label"/>
-                <ComboBox fx:id="codePageSelector" styleClass="app-control"/>
+                <SearchableComboBox fx:id="codePageSelector" styleClass="app-control"/>
             </HBox>
             <ScrollPane>
                 <CharsetPane fx:id="charsetPane" styleClass="app-background" alignment="CENTER"/>
