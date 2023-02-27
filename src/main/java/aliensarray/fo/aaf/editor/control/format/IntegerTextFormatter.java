@@ -5,7 +5,7 @@ import javafx.scene.control.TextFormatter;
 public class IntegerTextFormatter extends TextFormatter<Integer>{
 
     public IntegerTextFormatter(){
-        super(new IntegerFilter());
+        super(new String2IntegerConverter(), 0, new IntegerFilter());
     }
 
 }
