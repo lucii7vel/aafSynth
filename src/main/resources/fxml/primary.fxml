@@ -89,7 +89,7 @@
                 <Label text="%ui.tool.symbols.code_page" styleClass="info-label"/>
                 <SearchableComboBox fx:id="codePageSelector" styleClass="app-control"/>
             </HBox>
-            <ScrollPane>
+            <ScrollPane fx:id="charsetPaneArea" visible="false">
                 <CharsetPane fx:id="charsetPane" styleClass="app-background" alignment="CENTER"/>
             </ScrollPane>
         </VBox>

@@ -51,7 +51,7 @@ public class PrimaryStageController{
     private ColorPalettePane colorPalettePane;
 
     @FXML private ComboBox<Charset> codePageSelector;
-
+    @FXML private ScrollPane charsetPaneArea;
     @FXML private CharsetPane charsetPane;
 
     private final ObjectProperty<WritableImage> editImageOriginal;
@@ -107,7 +107,10 @@ public class PrimaryStageController{
 
         codePageSelector.getItems().addAll(Charset.availableCharsets().values());
         codePageSelector.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if(newVal!=null) charsetPane.charsetProperty().setValue(newVal);
+            if(newVal!=null){
+                charsetPaneArea.setVisible(true);
+                charsetPane.charsetProperty().setValue(newVal);
+            }else charsetPaneArea.setVisible(false);
         });
 
         imageView.imageProperty().addListener((obs, oldVal, newVal) ->
