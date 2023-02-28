@@ -2,9 +2,9 @@ package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.SymbolDescription;
 import aliensarray.fo.aaf.editor.app.AppContext;
+import aliensarray.fo.aaf.editor.app.AppPrefs;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
 import aliensarray.fo.aaf.editor.app.ImageResampler;
-import aliensarray.fo.aaf.editor.app.StyleTheme;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
 import aliensarray.fo.aaf.editor.control.PointTranslator;
@@ -27,7 +27,6 @@ import javafx.stage.Stage;
 import java.nio.charset.Charset;
 import java.util.Optional;
 import java.util.function.BiConsumer;
-import java.util.prefs.Preferences;
 
 public class PrimaryStageController{
 
@@ -69,13 +68,7 @@ public class PrimaryStageController{
     @FXML
     private void initialize(){
 
-        String styleThemeName = Preferences.userRoot().node("AAF_SYNTH").get("STYLE_THEME", "Moonlight");
-        StyleTheme styleTheme = StyleTheme.getAvailableStyles().stream()
-                .filter(theme -> theme.getName().equals(styleThemeName))
-                .findFirst()
-                .orElse(StyleTheme.MOONLIGHT);
-
-        rootPane.getStylesheets().add(styleTheme.getStyleCss());
+        rootPane.getStylesheets().add(AppPrefs.getTheme().getStyleCss());
 
         DefaultMenuActionsExecutor menuActionsExecutor = new DefaultMenuActionsExecutor(() -> (Stage)rootPane.getScene().getWindow());
 
