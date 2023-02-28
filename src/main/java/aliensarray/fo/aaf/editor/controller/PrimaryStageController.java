@@ -153,11 +153,15 @@ public class PrimaryStageController{
                                 AppContext.getEditingFile().getGlyphs().get(newVal)
                         ));
 
-                Optional.ofNullable(AppContext.getEditingFile()).ifPresent(file -> {
-                    SymbolDescription desc = file.getDescriptions().get(newVal);
-                    symbolDescOptionsController.widthProperty().set((int)desc.getWidth());
-                    symbolDescOptionsController.heightProperty().set((int)desc.getHeight());
-                });
+                Optional.ofNullable(AppContext.getEditingFile()).ifPresentOrElse(
+                        file -> {
+                            SymbolDescription desc = file.getDescriptions().get(newVal);
+                            symbolDescOptionsController.widthProperty().set((int) desc.getWidth());
+                            symbolDescOptionsController.heightProperty().set((int) desc.getHeight());
+                            symbolDescOptionsController.disableControls(false);
+                        },
+                        () -> symbolDescOptionsController.disableControls(true))
+                ;
             }
         });
 

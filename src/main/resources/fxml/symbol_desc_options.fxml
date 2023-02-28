@@ -13,8 +13,8 @@
     </padding>
 
     <Label styleClass="info-label" text="%ui.labels.input.width" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-    <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+    <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1" disable="true"/>
     <Label styleClass="info-label" text="%ui.labels.input.height" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-    <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1" disable="true"/>
 
 </GridPane>
