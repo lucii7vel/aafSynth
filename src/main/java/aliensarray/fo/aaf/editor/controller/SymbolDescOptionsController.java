@@ -5,6 +5,8 @@ import javafx.beans.property.ObjectProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextFormatter;
 
+import java.util.stream.Stream;
+
 public class SymbolDescOptionsController{
 
     @FXML private IntegerField widthField;
@@ -25,6 +27,13 @@ public class SymbolDescOptionsController{
 
     public ObjectProperty<Integer> heightProperty(){
         return heightFieldFormatter.valueProperty();
+    }
+
+    public void disableControls(boolean disable){
+        Stream.of(
+                widthField,
+                heightField
+        ).forEach(control -> control.setDisable(disable));
     }
 
 }
