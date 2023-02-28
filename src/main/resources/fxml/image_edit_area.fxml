@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<ScrollPane xmlns="http://javafx.com/javafx" fx:id="editAreaScrollPane"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="/style/controls.css,/style/style.css"
+            styleClass="edit-area"
+            fx:controller="aliensarray.fo.aaf.editor.controller.EditImageAreaController">
+    <VBox alignment="CENTER" fx:id="editAreaVBox" styleClass="edit-area">
+        <HBox alignment="CENTER" fx:id="editAreaHBox">
+            <ImageView fx:id="imageView"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

@@ -15,13 +15,7 @@
     </top>
 
     <center>
-        <ScrollPane fx:id="editAreaScrollPane" styleClass="edit-area">
-            <VBox alignment="CENTER" fx:id="editAreaVBox" styleClass="edit-area">
-                <HBox alignment="CENTER" fx:id="editAreaHBox">
-                    <ImageView fx:id="imageView" style="-fx-border-color: green"/>
-                </HBox>
-            </VBox>
-        </ScrollPane>
+        <fx:include source="image_edit_area.fxml" fx:id="editImageArea"/>
     </center>
 
     <right>
