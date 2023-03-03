@@ -2,19 +2,43 @@
 
 <?import aliensarray.fo.aaf.editor.control.IntegerField?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<GridPane xmlns="http://javafx.com/javafx"
-          xmlns:fx="http://javafx.com/fxml" hgap="5" vgap="10"
-          fx:controller="aliensarray.fo.aaf.editor.controller.SymbolDescOptionsController">
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="aliensarray.fo.aaf.editor.controller.SymbolDescOptionsController">
 
-    <padding>
-        <Insets top="10" bottom="10" left="10" right="10"/>
-    </padding>
+    <AnchorPane>
+        <BorderPane AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0">
+            <left>
+                <AnchorPane>
+                    <Separator minWidth="100" AnchorPane.bottomAnchor="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"/>
+                </AnchorPane>
+            </left>
+            <center>
+                <HBox alignment="CENTER">
+                    <Label styleClass="info-label" text="%ui.tool.symbols.desc.options"/>
+                </HBox>
+            </center>
+            <right>
+                <AnchorPane>
+                    <Separator minWidth="100" AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.rightAnchor="0"/>
+                </AnchorPane>
+            </right>
+        </BorderPane>
+    </AnchorPane>
 
-    <Label styleClass="info-label" text="%ui.labels.input.width" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-    <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1" disable="true"/>
-    <Label styleClass="info-label" text="%ui.labels.input.height" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-    <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1" disable="true"/>
+    <GridPane hgap="5" vgap="10">
 
-</GridPane>
+        <padding>
+            <Insets top="10" bottom="10" left="10" right="10"/>
+        </padding>
+
+        <Label styleClass="info-label" text="%ui.labels.input.width" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1" disable="true"/>
+        <Label styleClass="info-label" text="%ui.labels.input.height" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1" disable="true"/>
+
+    </GridPane>
+
+</VBox>
