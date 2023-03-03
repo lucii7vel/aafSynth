@@ -41,4 +41,8 @@
 
     </GridPane>
 
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="applyButton" text="%ui.controls.button.apply" disable="true"/>
+    </HBox>
+
 </VBox>
