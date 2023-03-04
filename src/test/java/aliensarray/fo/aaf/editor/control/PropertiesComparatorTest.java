@@ -31,6 +31,7 @@ class PropertiesComparatorTest{
         int expectedValue = Integer.compare(a, b);
 
         assertEquals(expectedValue, testComparator.compare(new SimpleObjectProperty<>(a), new SimpleObjectProperty<>(b)));
+        assertEquals(expectedValue, testComparator.compare(a, new SimpleObjectProperty<>(b)));
 
     }
 
