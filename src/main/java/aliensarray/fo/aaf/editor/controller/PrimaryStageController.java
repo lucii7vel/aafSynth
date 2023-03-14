@@ -88,8 +88,8 @@ public class PrimaryStageController{
                 Optional.ofNullable(AppContext.getEditingFile()).ifPresentOrElse(
                         file -> {
                             SymbolDescription desc = file.getDescriptions().get(newVal);
-                            symbolDescOptionsController.widthProperty().set((int) desc.getWidth());
-                            symbolDescOptionsController.heightProperty().set((int) desc.getHeight());
+                            symbolDescOptionsController.setWidth((int) desc.getWidth());
+                            symbolDescOptionsController.setHeight((int) desc.getHeight());
                             symbolDescOptionsController.disableControls(false);
                         },
                         () -> symbolDescOptionsController.disableControls(true))
