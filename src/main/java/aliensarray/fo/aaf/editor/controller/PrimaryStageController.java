@@ -99,7 +99,7 @@ public class PrimaryStageController{
 
         editImageAreaController.setOnClickHandler((x, y, color) ->
             AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get())
-                    .update(x, y, (byte)ColorPalette.colorToNumb(color))
+                    .setValue(x, y, (byte)ColorPalette.colorToNumb(color))
         );
 
     }
