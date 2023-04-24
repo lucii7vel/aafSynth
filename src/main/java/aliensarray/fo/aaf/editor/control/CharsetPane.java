@@ -19,7 +19,6 @@ public class CharsetPane extends GridPane{
 
     private static final int TABLE_WIDTH = 16;
     private static final int PREF_SYMBOL_SIZE = 30;
-    private static final String S_BUTTON_STYLE = "symbol-table-button";
 
     private final ObjectProperty<Charset> charsetProperty;
     private final ReadOnlyObjectWrapper<Integer> selectedItemProperty;

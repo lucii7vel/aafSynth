@@ -6,7 +6,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import org.controlsfx.control.SearchableComboBox?>
-<BorderPane xmlns="http://javafx.com/javafx" stylesheets="/style/controls.css,/style/style.css"
+<BorderPane xmlns="http://javafx.com/javafx" stylesheets="/style/controls.css"
             xmlns:fx="http://javafx.com/fxml" fx:id="rootPane" styleClass="app-background"
             fx:controller="aliensarray.fo.aaf.editor.controller.PrimaryStageController" minWidth="600">
 
