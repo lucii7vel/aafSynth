@@ -1,6 +1,5 @@
 package aliensarray.fo.aaf.editor.control;
 
-import aliensarray.fo.aaf.editor.app.Styles;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.css.PseudoClass;
@@ -19,7 +18,6 @@ public class ColorButton extends Button{
 
     public ColorButton(Color color){
         super();
-        super.getStylesheets().add(Styles.CONTROLS);
         super.getStyleClass().add(STYLE_CLASS);
         this.colorProperty = new SimpleObjectProperty<>();
         colorProperty.addListener((obs, oldVal, newVal) -> {

@@ -1,6 +1,5 @@
 package aliensarray.fo.aaf.editor.control;
 
-import aliensarray.fo.aaf.editor.app.Styles;
 import aliensarray.fo.aaf.editor.control.factory.SymbolButtonFactory;
 import aliensarray.fo.aaf.types.AafBytes;
 import javafx.beans.property.ObjectProperty;
@@ -27,7 +26,6 @@ public class CharsetPane extends GridPane{
     private final Function<Character, Button> buttonFactory;
 
     public CharsetPane(){
-        super.getStyleClass().add(Styles.CLASS_APP_BACKGROUND);
         charsetProperty = new SimpleObjectProperty<>();
         selectedItemProperty = new ReadOnlyObjectWrapper<>();
         AtomicInteger symbolCounter = new AtomicInteger(0);
