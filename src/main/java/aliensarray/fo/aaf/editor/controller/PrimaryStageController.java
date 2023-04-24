@@ -2,7 +2,6 @@ package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.SymbolDescription;
 import aliensarray.fo.aaf.editor.app.AppContext;
-import aliensarray.fo.aaf.editor.app.AppPrefs;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
@@ -49,8 +48,6 @@ public class PrimaryStageController{
 
     @FXML
     private void initialize(){
-
-        rootPane.getStylesheets().add(AppPrefs.getTheme().getStyleCss());
 
         DefaultMenuActionsExecutor menuActionsExecutor = new DefaultMenuActionsExecutor(() -> (Stage)rootPane.getScene().getWindow());
 

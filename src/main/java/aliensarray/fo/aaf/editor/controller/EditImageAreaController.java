@@ -1,6 +1,5 @@
 package aliensarray.fo.aaf.editor.controller;
 
-import aliensarray.fo.aaf.editor.app.AppPrefs;
 import aliensarray.fo.aaf.editor.app.ImageResampler;
 import aliensarray.fo.aaf.editor.control.PointTranslator;
 import javafx.beans.property.DoubleProperty;
@@ -51,8 +50,6 @@ public class EditImageAreaController{
         editAreaScrollPane.layoutBoundsProperty().addListener((obs, oldVal, newVal) -> {
             editAreaVBox.setMinSize(newVal.getWidth(), newVal.getHeight());
         });
-
-        editAreaScrollPane.getStylesheets().add(AppPrefs.getTheme().getStyleCss());
 
         editAreaVBox.layoutBoundsProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null) editAreaHBox.setPrefSize(newVal.getWidth(), newVal.getHeight());
