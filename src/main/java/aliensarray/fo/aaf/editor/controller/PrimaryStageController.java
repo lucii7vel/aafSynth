@@ -8,12 +8,15 @@ import aliensarray.fo.aaf.editor.control.ColorPalettePane;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import jfxtras.styles.jmetro.JMetro;
+import jfxtras.styles.jmetro.Style;
 
 import java.nio.charset.Charset;
 import java.util.Optional;
@@ -21,7 +24,7 @@ import java.util.function.BiConsumer;
 
 public class PrimaryStageController{
 
-    @FXML private Pane rootPane;
+    @FXML private Parent rootPane;
 
     @FXML private MenuController menuController;
 
@@ -48,6 +51,8 @@ public class PrimaryStageController{
 
     @FXML
     private void initialize(){
+
+        rootPane.sceneProperty().addListener((obs, oldVal, newVal) -> new JMetro(Style.DARK).setScene(newVal));
 
         DefaultMenuActionsExecutor menuActionsExecutor = new DefaultMenuActionsExecutor(() -> (Stage)rootPane.getScene().getWindow());
 

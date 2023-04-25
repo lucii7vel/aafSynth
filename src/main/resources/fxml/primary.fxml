@@ -3,11 +3,10 @@
 <?import aliensarray.fo.aaf.editor.control.CharsetPane?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <?import org.controlsfx.control.SearchableComboBox?>
 <BorderPane xmlns="http://javafx.com/javafx" stylesheets="/style/controls.css"
-            xmlns:fx="http://javafx.com/fxml" fx:id="rootPane" styleClass="app-background"
+            xmlns:fx="http://javafx.com/fxml" fx:id="rootPane" styleClass="background"
             fx:controller="aliensarray.fo.aaf.editor.controller.PrimaryStageController" minWidth="600">
 
     <top>
@@ -19,7 +18,7 @@
     </center>
 
     <right>
-        <VBox spacing="10" style="-fx-border-color: yellow">
+        <VBox spacing="10">
             <padding><Insets top="10" bottom="10" left="10" right="10"/></padding>
             <AnchorPane>
                 <BorderPane AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0">
@@ -43,7 +42,7 @@
             <VBox>
                 <VBox>
                     <HBox>
-                        <GridPane hgap="10" vgap="10" styleClass="app-control-group">
+                        <GridPane hgap="10" vgap="10">
                             <padding><Insets bottom="10" left="10" top="10" right="10"/></padding>
                             <Label text="%ui.menu.tool.color.primary" styleClass="info-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                             <HBox fx:id="primaryColorPresentation" styleClass="color-present" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="25" prefHeight="25"/>
@@ -52,7 +51,7 @@
                         </GridPane>
                     </HBox>
                     <HBox>
-                        <HBox alignment="BASELINE_LEFT" spacing="10" styleClass="app-control-group">
+                        <HBox alignment="BASELINE_LEFT" spacing="10">
                             <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
                             <Label text="%ui.tool.color.palette" styleClass="info-label"/>
                             <HBox fx:id="palettePlaceholder"/>
