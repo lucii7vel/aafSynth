@@ -3,26 +3,32 @@ package aliensarray.fo.aaf.editor.control;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.css.PseudoClass;
-import javafx.geometry.Insets;
 import javafx.scene.control.Button;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 
 public class ColorButton extends Button{
 
     public static final String STYLE_CLASS = "color-button";
+    private static final double FIXED_BUTTON_SIZE = 15d;
 
     private final ObjectProperty<Color> colorProperty;
 
     public ColorButton(Color color){
-        super();
+        super("");
         super.getStyleClass().add(STYLE_CLASS);
+        super.setMaxSize(FIXED_BUTTON_SIZE, FIXED_BUTTON_SIZE);
         this.colorProperty = new SimpleObjectProperty<>();
         colorProperty.addListener((obs, oldVal, newVal) -> {
-            if(newVal != null) super.setBackground(new Background(new BackgroundFill(newVal, CornerRadii.EMPTY, Insets.EMPTY)));
+            WritableImage writableImage = new WritableImage(1, 1);
+            writableImage.getPixelWriter().setColor(0, 0, newVal);
+            ImageView graphics = new ImageView(writableImage);
+            graphics.setFitWidth(FIXED_BUTTON_SIZE);
+            graphics.setFitHeight(FIXED_BUTTON_SIZE);
+            if(newVal != null) super.setGraphic(graphics);
         });
+
         colorProperty.setValue(color);
 
         super.widthProperty().addListener((obs, oldVal, newVal) -> {
