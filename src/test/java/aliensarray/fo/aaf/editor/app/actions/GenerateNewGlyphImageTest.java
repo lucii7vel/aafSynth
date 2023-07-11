@@ -29,7 +29,6 @@ class GenerateNewGlyphImageTest {
     void actionTest(){
 
         Mockito.when(testFile.getGlyphs()).thenReturn(List.of(testGlyph));
-        Mockito.when(testFile.getDescriptions()).thenReturn(List.of(testDescription));
 
         AtomicReference<Image> imgContainer = new AtomicReference<>();
         GenerateNewGlyphImage generateNewGlyphImage = new GenerateNewGlyphImage(

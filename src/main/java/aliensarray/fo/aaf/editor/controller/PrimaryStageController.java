@@ -82,14 +82,11 @@ public class PrimaryStageController{
         charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
                 editImageAreaController.setImage(
-                        ImageGenerator.get(
-                                AppContext.getEditingFile().getDescriptions().get(newVal),
-                                AppContext.getEditingFile().getGlyphs().get(newVal)
-                        ));
+                        ImageGenerator.get(AppContext.getEditingFile().getGlyphs().get(newVal)));
 
                 Optional.ofNullable(AppContext.getEditingFile()).ifPresentOrElse(
                         file -> {
-                            SymbolDescription desc = file.getDescriptions().get(newVal);
+                            SymbolDescription desc = file.getGlyphs().get(newVal).getDescription();
                             symbolDescOptionsController.setWidth((int) desc.getWidth());
                             symbolDescOptionsController.setHeight((int) desc.getHeight());
                             symbolDescOptionsController.disableControls(false);

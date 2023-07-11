@@ -27,10 +27,9 @@ public class GenerateNewGlyphImage implements Action{
         Optional<AafFile> editFile = Optional.ofNullable(targetFile);
         editFile.ifPresent(aaf -> {
 
-            SymbolDescription desc = aaf.getDescriptions().get(targetGlyphIndex);
             SymbolGlyph glyph = aaf.getGlyphs().get(targetGlyphIndex);
 
-            Image image = ImageGenerator.get(desc, glyph);
+            Image image = ImageGenerator.get(glyph);
             generatedImageConsumer.accept(image);
 
         });

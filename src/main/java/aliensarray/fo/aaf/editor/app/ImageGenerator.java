@@ -14,7 +14,9 @@ public class ImageGenerator{
 
     private ImageGenerator(){}
 
-    public static WritableImage get(SymbolDescription desc, SymbolGlyph glyph){
+    public static WritableImage get(SymbolGlyph glyph){
+
+        SymbolDescription desc = glyph.getDescription();
 
         WritableImage writableImage = new WritableImage(desc.getWidth(), desc.getHeight());
         List<Color> colorPalette = ColorPalette.getAvailableColors();
