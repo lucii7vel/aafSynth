@@ -27,10 +27,10 @@ public class CharsetPane extends GridPane{
     public CharsetPane(){
         charsetProperty = new SimpleObjectProperty<>();
         selectedItemProperty = new ReadOnlyObjectWrapper<>();
-        AtomicInteger symbolCounter = new AtomicInteger(0);
         this.buttonFactory = new SymbolButtonFactory();
         charsetProperty.addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
+                AtomicInteger symbolCounter = new AtomicInteger(0);
                 super.getChildren().clear();
                 int row = 0;
                 int column = 0;
