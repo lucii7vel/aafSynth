@@ -79,10 +79,23 @@ public class PrimaryStageController{
             }else charsetPaneArea.setVisible(false);
         });
 
+
+        symbolDescOptionsController.widthProperty().addListener((obs, oldVal, newVal) -> {
+            AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setWidth(newVal.shortValue());
+            reloadSymbolPreview(charsetPane.selectedItemProperty().get());
+        });
+
+        symbolDescOptionsController.heightProperty().addListener((obs, oldVal, newVal) -> {
+            AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setHeight(newVal.shortValue());
+            reloadSymbolPreview(charsetPane.selectedItemProperty().get());
+        });
+
         charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
                 editImageAreaController.setImage(
                         ImageGenerator.get(AppContext.getEditingFile().getGlyphs().get(newVal)));
+
+                reloadSymbolPreview(newVal);
 
                 Optional.ofNullable(AppContext.getEditingFile()).ifPresentOrElse(
                         file -> {
@@ -101,6 +114,12 @@ public class PrimaryStageController{
                     .setValue(x, y, (byte)ColorPalette.colorToNumb(color))
         );
 
+    }
+
+    private void reloadSymbolPreview(int index){
+        editImageAreaController.setImage(
+                ImageGenerator.get(AppContext.getEditingFile().getGlyphs().get(index))
+        );
     }
 
 }
