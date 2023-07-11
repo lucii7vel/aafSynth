@@ -86,11 +86,11 @@ public class SymbolDescOptionsController{
     }
 
     public ReadOnlyObjectProperty<Integer> widthProperty(){
-        return widthFieldFormatter.valueProperty();
+        return widthProperty.getReadOnlyProperty();
     }
 
     public ReadOnlyObjectProperty<Integer> heightProperty(){
-        return heightFieldFormatter.valueProperty();
+        return heightProperty.getReadOnlyProperty();
     }
 
     public void disableControls(boolean disable){
