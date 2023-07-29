@@ -48,6 +48,9 @@ class AppPreferencesTest{
 
             assertEquals("/user/test_location", AppPreferences.getInstance().getLastLocation());
 
+            AppPreferences.getInstance().setLastLocation("/user/test_location_2");
+            assertEquals("/user/test_location_2", AppPreferences.getInstance().getLastLocation());
+
         }catch(BackingStoreException e){
             fail("Problems with backing store", e);
         }

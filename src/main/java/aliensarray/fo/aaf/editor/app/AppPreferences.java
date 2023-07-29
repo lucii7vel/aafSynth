@@ -54,4 +54,8 @@ public class AppPreferences{
         return preferences.get(PreferencesProperties.PREF_LAST_LOCATION, System.getProperty("user.home"));
     }
 
+    public void setLastLocation(String path){
+        preferences.put(PreferencesProperties.PREF_LAST_LOCATION, path);
+    }
+
 }
