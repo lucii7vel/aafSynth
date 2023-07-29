@@ -1,6 +1,7 @@
 package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.editor.app.AppContext;
+import aliensarray.fo.aaf.editor.app.AppPreferences;
 import aliensarray.fo.aaf.editor.app.Localization;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
@@ -36,9 +37,17 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
         FileChooser fileChooser = createFileChooser();
 
+        File initialDirectory = new File(AppPreferences.getInstance().getLastLocation());
+
+        if(initialDirectory.exists()) fileChooser.setInitialDirectory(initialDirectory);
+        else LoggerFactory.getLogger(this.getClass())
+                .warn("Can't open last location because selected directory {} doesn't exists", initialDirectory.getAbsoluteFile());
+
+
         Optional<File> fileOpt = Optional.ofNullable(fileChooser.showOpenDialog(ownerSupplier.get()));
         fileOpt.ifPresent(file -> {
             try{
+                AppPreferences.getInstance().setLastLocation(file.getParent());
                 AppContext.setEditingFileRaw(file);
                 ownerSupplier.get().setTitle(file.getName());
             }catch(IOException e){
