@@ -26,7 +26,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
     private FileChooser createFileChooser(){
         FileChooser fileChooser = new FileChooser();
         fileChooser.getExtensionFilters().add(
-                new FileChooser.ExtensionFilter(Localization.get("ui.file.format.aaf"), "*.aaf")
+                new FileChooser.ExtensionFilter(Localization.get("ui.file.format.aaf"), "*.aaf","*.AAF")
         );
         return fileChooser;
     }
