@@ -50,4 +50,8 @@ public class AppPreferences{
         return locale;
     }
 
+    public String getLastLocation(){
+        return preferences.get(PreferencesProperties.PREF_LAST_LOCATION, System.getProperty("user.home"));
+    }
+
 }

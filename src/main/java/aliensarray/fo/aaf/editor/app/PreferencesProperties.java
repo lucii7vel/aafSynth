@@ -7,6 +7,8 @@ public class PreferencesProperties{
     static final String PREF_LOCALE_COUNTRY = "PREF_COUNTRY";
     static final String PREF_LOCALE_COUNTRY_DEFAULT = "US";
 
+    static final String PREF_LAST_LOCATION = "LAST_FILE_LOCATION";
+
     private PreferencesProperties(){}
 
 }

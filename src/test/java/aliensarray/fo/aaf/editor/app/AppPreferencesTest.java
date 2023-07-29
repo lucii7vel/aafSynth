@@ -33,4 +33,25 @@ class AppPreferencesTest{
 
     }
 
+    @Test
+    void lastLocationTest(){
+
+        try{
+            Preferences preferences = Preferences.userNodeForPackage(AppPreferences.class);
+            preferences.clear();
+            AppPreferences.getInstance().reload();
+
+            assertEquals(System.getProperty("user.home"), AppPreferences.getInstance().getLastLocation());
+
+            preferences.put(PreferencesProperties.PREF_LAST_LOCATION, "/user/test_location");
+            AppPreferences.getInstance().reload();
+
+            assertEquals("/user/test_location", AppPreferences.getInstance().getLastLocation());
+
+        }catch(BackingStoreException e){
+            fail("Problems with backing store", e);
+        }
+
+    }
+
 }
