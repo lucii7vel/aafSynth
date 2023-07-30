@@ -2,14 +2,25 @@ package aliensarray.fo.aaf.editor.app;
 
 import aliensarray.fo.aaf.AafFile;
 import aliensarray.fo.aaf.AafScanner;
+import aliensarray.fo.aaf.editor.app.actions.Action;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Deque;
+import java.util.concurrent.ConcurrentLinkedDeque;
 
 public class GlyphEditContext{
 
+    public static final int ACTION_STACK_SIZE = 32;
+
+    private final Deque<Action> actionStack;
+
     private File editingFileRaw;
     private AafFile editingFile;
+
+    public GlyphEditContext(){
+        actionStack = new ConcurrentLinkedDeque<>();
+    }
 
     public AafFile getEditingFile(){
         return editingFile;
@@ -22,6 +33,15 @@ public class GlyphEditContext{
     public void setEditingFileRaw(File editingFileRaw) throws IOException{
         this.editingFileRaw = editingFileRaw;
         this.editingFile = AafScanner.read(editingFileRaw);
+    }
+
+    public void pushAction(Action action){
+        if(actionStack.size() == ACTION_STACK_SIZE) actionStack.removeLast();
+        actionStack.push(action);
+    }
+
+    public Action popAction(){
+        return actionStack.pop();
     }
 
 }

@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
-class ApplicationContextTest{
+class GlyphEditContextTest{
 
     static class TestAction implements Action{
 
@@ -27,20 +27,22 @@ class ApplicationContextTest{
         Action firstAction = new TestAction();
         Action secondAction = new TestAction();
 
-        ApplicationContext.pushAction(firstAction);
-        ApplicationContext.pushAction(secondAction);
+        GlyphEditContext glyphEditContext = new GlyphEditContext();
 
-        assertEquals(secondAction, ApplicationContext.popAction());
-        assertEquals(firstAction, ApplicationContext.popAction());
+        glyphEditContext.pushAction(firstAction);
+        glyphEditContext.pushAction(secondAction);
 
-        ApplicationContext.pushAction(firstAction);
-        for(int i = 0; i < ApplicationContext.ACTION_STACK_SIZE; i++){
-            ApplicationContext.pushAction(new TestAction());
+        assertEquals(secondAction, glyphEditContext.popAction());
+        assertEquals(firstAction, glyphEditContext.popAction());
+
+        glyphEditContext.pushAction(firstAction);
+        for(int i = 0; i < GlyphEditContext.ACTION_STACK_SIZE; i++){
+            glyphEditContext.pushAction(new TestAction());
         }
 
         Action lastExtracted = null;
-        for(int i = 0; i < ApplicationContext.ACTION_STACK_SIZE; i++){
-            lastExtracted = ApplicationContext.popAction();
+        for(int i = 0; i < GlyphEditContext.ACTION_STACK_SIZE; i++){
+            lastExtracted = glyphEditContext.popAction();
         }
         assertNotEquals(firstAction, lastExtracted);
 
