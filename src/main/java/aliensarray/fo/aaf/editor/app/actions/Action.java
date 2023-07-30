@@ -5,4 +5,7 @@ package aliensarray.fo.aaf.editor.app.actions;
  * @author lucii7vel
  */
 public interface Action extends Runnable{
+
+    void undo();
+
 }
