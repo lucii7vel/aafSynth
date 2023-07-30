@@ -44,4 +44,9 @@ public class GlyphEditContext{
         return actionStack.pop();
     }
 
+    public void executeAction(Action action){
+        this.pushAction(action);
+        action.run();
+    }
+
 }
