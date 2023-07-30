@@ -1,7 +1,6 @@
 package aliensarray.fo.aaf.editor.app.actions;
 
 import aliensarray.fo.aaf.AafFile;
-import aliensarray.fo.aaf.SymbolDescription;
 import aliensarray.fo.aaf.SymbolGlyph;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
 import javafx.scene.image.Image;
@@ -9,7 +8,7 @@ import javafx.scene.image.Image;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-public class GenerateNewGlyphImage implements Action{
+public class GenerateNewGlyphImage implements Runnable{
 
     private final AafFile targetFile;
     private final int targetGlyphIndex;
