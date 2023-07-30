@@ -1,7 +1,8 @@
 package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.SymbolDescription;
-import aliensarray.fo.aaf.editor.app.AppContext;
+import aliensarray.fo.aaf.editor.app.ApplicationContext;
+import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
@@ -49,6 +50,14 @@ public class PrimaryStageController{
 
     @FXML private EditImageAreaController editImageAreaController;
 
+    //only one instance for now while only one tab is available
+    private final GlyphEditContext glyphEditContext;
+
+    public PrimaryStageController(){
+        this.glyphEditContext = new GlyphEditContext();
+        ApplicationContext.setWorkingGlyphContext(this.glyphEditContext);
+    }
+
     @FXML
     private void initialize(){
 
@@ -81,23 +90,23 @@ public class PrimaryStageController{
 
 
         symbolDescOptionsController.widthProperty().addListener((obs, oldVal, newVal) -> {
-            AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setWidth(newVal.shortValue());
+            glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setWidth(newVal.shortValue());
             reloadSymbolPreview(charsetPane.selectedItemProperty().get());
         });
 
         symbolDescOptionsController.heightProperty().addListener((obs, oldVal, newVal) -> {
-            AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setHeight(newVal.shortValue());
+            glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setHeight(newVal.shortValue());
             reloadSymbolPreview(charsetPane.selectedItemProperty().get());
         });
 
         charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
                 editImageAreaController.setImage(
-                        ImageGenerator.get(AppContext.getEditingFile().getGlyphs().get(newVal)));
+                        ImageGenerator.get(glyphEditContext.getEditingFile().getGlyphs().get(newVal)));
 
                 reloadSymbolPreview(newVal);
 
-                Optional.ofNullable(AppContext.getEditingFile()).ifPresentOrElse(
+                Optional.ofNullable(glyphEditContext.getEditingFile()).ifPresentOrElse(
                         file -> {
                             SymbolDescription desc = file.getGlyphs().get(newVal).getDescription();
                             symbolDescOptionsController.setWidth((int) desc.getWidth());
@@ -110,7 +119,7 @@ public class PrimaryStageController{
         });
 
         editImageAreaController.setOnClickHandler((x, y, color) ->
-            AppContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get())
+            glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get())
                     .setValue(x, y, (byte)ColorPalette.colorToNumb(color))
         );
 
@@ -118,7 +127,7 @@ public class PrimaryStageController{
 
     private void reloadSymbolPreview(int index){
         editImageAreaController.setImage(
-                ImageGenerator.get(AppContext.getEditingFile().getGlyphs().get(index))
+                ImageGenerator.get(glyphEditContext.getEditingFile().getGlyphs().get(index))
         );
     }
 

@@ -1,6 +1,7 @@
 package aliensarray.fo.aaf.editor.controller;
 
-import aliensarray.fo.aaf.editor.app.AppContext;
+import aliensarray.fo.aaf.editor.app.ApplicationContext;
+import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.AppPreferences;
 import aliensarray.fo.aaf.editor.app.Localization;
 import javafx.event.ActionEvent;
@@ -48,7 +49,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
         fileOpt.ifPresent(file -> {
             try{
                 AppPreferences.getInstance().setLastLocation(file.getParent());
-                AppContext.setEditingFileRaw(file);
+                getGlyphEditContext().setEditingFileRaw(file);
                 ownerSupplier.get().setTitle(file.getName());
             }catch(IOException e){
                 new Alert(Alert.AlertType.ERROR, "", ButtonType.OK).showAndWait();
@@ -60,7 +61,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
     private void saveFile(File file){
 
         try(FileOutputStream fileOs = new FileOutputStream(file)){
-            fileOs.write(AppContext.getEditingFile().getBytes());
+            fileOs.write(getGlyphEditContext().getEditingFile().getBytes());
         }catch(IOException e){
             LoggerFactory.getLogger(this.getClass()).error("Can't save file", e);
             new Alert(Alert.AlertType.ERROR, Localization.get("ui.messages.error.io.exception"), ButtonType.OK)
@@ -71,7 +72,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     @Override
     public void saveFile(ActionEvent event){
-        this.saveFile(AppContext.getEditingFileRaw());
+        this.saveFile(getGlyphEditContext().getEditingFileRaw());
     }
 
     @Override
@@ -83,4 +84,11 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
         fileOpt.ifPresent(this::saveFile);
 
     }
+
+    private GlyphEditContext getGlyphEditContext(){
+        Optional<GlyphEditContext> glyphEditContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
+        if(glyphEditContext.isEmpty()) throw new IllegalStateException("Edit glyph context is not set");
+        return glyphEditContext.get();
+    }
+
 }

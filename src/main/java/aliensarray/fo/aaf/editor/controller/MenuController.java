@@ -1,10 +1,12 @@
 package aliensarray.fo.aaf.editor.controller;
 
-import aliensarray.fo.aaf.editor.app.AppContext;
+import aliensarray.fo.aaf.editor.app.ApplicationContext;
+import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 
+import java.util.Optional;
 import java.util.stream.Stream;
 
 public class MenuController{
@@ -24,13 +26,18 @@ public class MenuController{
             Stream.of(
                     this.saveFileItem,
                     this.saveFileAsItem
-            ).forEach(menuItem -> menuItem.setDisable(AppContext.getEditingFile() == null))
+            ).forEach(menuItem -> menuItem.setDisable(!isFileOpened()))
         );
 
         openFileItem.setOnAction(actionsExecutor::openFile);
         saveFileItem.setOnAction(actionsExecutor::saveFile);
         saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
+    }
+
+    private boolean isFileOpened(){
+        Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
+        return editContext.isPresent() && editContext.get().getEditingFile() != null;
     }
 
 }
