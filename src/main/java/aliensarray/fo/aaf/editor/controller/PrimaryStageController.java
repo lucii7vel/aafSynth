@@ -4,6 +4,7 @@ import aliensarray.fo.aaf.SymbolDescription;
 import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
+import aliensarray.fo.aaf.editor.app.actions.ChangeGlyphPixelValue;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
@@ -119,8 +120,14 @@ public class PrimaryStageController{
         });
 
         editImageAreaController.setOnClickHandler((x, y, color) ->
-            glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get())
-                    .setValue(x, y, (byte)ColorPalette.colorToNumb(color))
+                this.glyphEditContext.executeAction(
+                        new ChangeGlyphPixelValue(
+                                glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()),
+                                y,
+                                x,
+                                (byte)ColorPalette.colorToNumb(color)
+                        )
+                )
         );
 
     }
