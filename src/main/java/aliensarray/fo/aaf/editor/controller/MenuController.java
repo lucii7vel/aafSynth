@@ -16,6 +16,9 @@ public class MenuController{
     @FXML private MenuItem saveFileItem;
     @FXML private MenuItem saveFileAsItem;
 
+    @FXML private Menu editMenu;
+    @FXML private MenuItem undoItem;
+
     private MenuActionsExecutor actionsExecutor;
 
     public void setMenuActionsExecutor(MenuActionsExecutor actionsExecutor){

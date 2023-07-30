@@ -12,5 +12,8 @@
             <MenuItem text="%ui.menu.file.save" fx:id="saveFileItem"/>
             <MenuItem text="%ui.menu.file.save.as" fx:id="saveFileAsItem"/>
         </Menu>
+        <Menu text="%ui.menu.edit" fx:id="editMenu">
+            <MenuItem text="%ui.menu.edit.undo" fx:id="undoItem"/>
+        </Menu>
     </MenuBar>
 </AnchorPane>
