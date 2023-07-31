@@ -3,8 +3,7 @@ package aliensarray.fo.aaf.editor.app;
 import aliensarray.fo.aaf.editor.app.actions.Action;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class GlyphEditContextTest{
 
@@ -45,6 +44,16 @@ class GlyphEditContextTest{
             lastExtracted = glyphEditContext.popAction();
         }
         assertNotEquals(firstAction, lastExtracted);
+
+    }
+
+    @Test
+    void isActionsStackEmptyTest(){
+
+        GlyphEditContext testContext = new GlyphEditContext();
+        assertTrue(testContext.isActionsStackEmpty());
+        testContext.pushAction(new TestAction());
+        assertFalse(testContext.isActionsStackEmpty());
 
     }
 

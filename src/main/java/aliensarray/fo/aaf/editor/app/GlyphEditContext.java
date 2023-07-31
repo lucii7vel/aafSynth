@@ -49,4 +49,8 @@ public class GlyphEditContext{
         action.run();
     }
 
+    public boolean isActionsStackEmpty(){
+        return actionStack.isEmpty();
+    }
+
 }
