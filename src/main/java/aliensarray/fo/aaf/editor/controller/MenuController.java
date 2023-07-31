@@ -36,11 +36,18 @@ public class MenuController{
         saveFileItem.setOnAction(actionsExecutor::saveFile);
         saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
+        this.editMenu.setOnShowing(event -> this.undoItem.setDisable(!isUndoActionsAvailable()));
+
     }
 
     private boolean isFileOpened(){
         Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
         return editContext.isPresent() && editContext.get().getEditingFile() != null;
+    }
+
+    private boolean isUndoActionsAvailable(){
+        Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
+        return editContext.isPresent() && !editContext.get().isActionsStackEmpty();
     }
 
 }
