@@ -2,6 +2,8 @@ package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
+import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
+import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
@@ -37,6 +39,11 @@ public class MenuController{
         saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
         this.editMenu.setOnShowing(event -> this.undoItem.setDisable(!isUndoActionsAvailable()));
+        this.undoItem.setOnAction(event -> {
+            EditGlyphAction action = ApplicationContext.getGlyphEditContext().popAction();
+            action.undo();
+            new GlyphUpdateEvent(action.getGlyphIndex()).throwEvent();
+        });
 
     }
 
