@@ -39,11 +39,7 @@ public class MenuController{
         saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
         this.editMenu.setOnShowing(event -> this.undoItem.setDisable(!isUndoActionsAvailable()));
-        this.undoItem.setOnAction(event -> {
-            EditGlyphAction action = ApplicationContext.getGlyphEditContext().popAction();
-            action.undo();
-            new GlyphUpdateEvent(action.getGlyphIndex()).throwEvent();
-        });
+        this.undoItem.setOnAction(actionsExecutor::undo);
 
     }
 

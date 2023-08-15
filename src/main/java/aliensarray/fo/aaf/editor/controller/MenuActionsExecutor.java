@@ -11,5 +11,6 @@ public interface MenuActionsExecutor{
     void openFile(ActionEvent event);
     void saveFile(ActionEvent event);
     void saveFileAs(ActionEvent event);
+    void undo(ActionEvent event);
 
 }

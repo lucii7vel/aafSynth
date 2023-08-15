@@ -4,6 +4,7 @@ import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.AppPreferences;
 import aliensarray.fo.aaf.editor.app.Localization;
+import aliensarray.fo.aaf.editor.controller.menu.actions.DefaultUndoAction;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -15,14 +16,18 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     private final Supplier<Stage> ownerSupplier;
 
+    private final Consumer<ActionEvent> undoConsumer;
+
     public DefaultMenuActionsExecutor(Supplier<Stage> ownerSupplier){
         this.ownerSupplier = ownerSupplier;
+        this.undoConsumer = new DefaultUndoAction();
     }
 
     private FileChooser createFileChooser(){
@@ -83,6 +88,11 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
         Optional<File> fileOpt = Optional.ofNullable(fileChooser.showSaveDialog(ownerSupplier.get()));
         fileOpt.ifPresent(this::saveFile);
 
+    }
+
+    @Override
+    public void undo(ActionEvent event){
+        this.undoConsumer.accept(event);
     }
 
     private GlyphEditContext getGlyphEditContext(){
