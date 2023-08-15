@@ -1,7 +1,12 @@
 package aliensarray.fo.aaf.editor.app;
 
 import aliensarray.fo.aaf.editor.app.actions.Action;
+import aliensarray.lucii7vel.listen2j.Event;
+import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import org.junit.jupiter.api.Test;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -9,15 +14,25 @@ class GlyphEditContextTest{
 
     static class TestAction implements Action{
 
+        private boolean executed = false;
+
         @Override
         public void undo(){
-            //do nothing
+            executed = false;
         }
 
         @Override
         public void run(){
-            //do nothing
+            executed = true;
         }
+
+        public boolean isExecuted(){
+            return executed;
+        }
+
+    }
+
+    static class TestEvent extends Event{
     }
 
     @Test
@@ -54,6 +69,20 @@ class GlyphEditContextTest{
         assertTrue(testContext.isActionsStackEmpty());
         testContext.pushAction(new TestAction());
         assertFalse(testContext.isActionsStackEmpty());
+
+    }
+
+    @Test
+    void execActionWithEventThrowTest(){
+
+        final AtomicBoolean eventIsThrown = new AtomicBoolean(false);
+        final TestAction testAction = new TestAction();
+
+        GlyphEditContext context = new GlyphEditContext();
+        ReactionEngine.onEvent(TestEvent.class).exec(event -> eventIsThrown.set(true));
+        context.executeAction(testAction, TestEvent::new);
+        assertTrue(testAction.isExecuted());
+        assertTrue(eventIsThrown.get());
 
     }
 

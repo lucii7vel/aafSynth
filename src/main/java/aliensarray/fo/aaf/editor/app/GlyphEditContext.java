@@ -3,11 +3,14 @@ package aliensarray.fo.aaf.editor.app;
 import aliensarray.fo.aaf.AafFile;
 import aliensarray.fo.aaf.AafScanner;
 import aliensarray.fo.aaf.editor.app.actions.Action;
+import aliensarray.lucii7vel.listen2j.Event;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Deque;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentLinkedDeque;
+import java.util.function.Supplier;
 
 public class GlyphEditContext{
 
@@ -45,8 +48,14 @@ public class GlyphEditContext{
     }
 
     public void executeAction(Action action){
+        this.executeAction(action, null);
+    }
+
+    public void executeAction(Action action, Supplier<Event> eventSupplier){
         this.pushAction(action);
         action.run();
+        Optional.ofNullable(eventSupplier).map(Supplier::get)
+                .ifPresent(Event::throwEvent);
     }
 
     public boolean isActionsStackEmpty(){
