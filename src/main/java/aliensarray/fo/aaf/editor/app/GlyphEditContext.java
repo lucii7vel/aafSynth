@@ -3,6 +3,7 @@ package aliensarray.fo.aaf.editor.app;
 import aliensarray.fo.aaf.AafFile;
 import aliensarray.fo.aaf.AafScanner;
 import aliensarray.fo.aaf.editor.app.actions.Action;
+import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
 import aliensarray.lucii7vel.listen2j.Event;
 
 import java.io.File;
@@ -16,7 +17,7 @@ public class GlyphEditContext{
 
     public static final int ACTION_STACK_SIZE = 32;
 
-    private final Deque<Action> actionStack;
+    private final Deque<EditGlyphAction> actionStack;
 
     private File editingFileRaw;
     private AafFile editingFile;
@@ -38,20 +39,20 @@ public class GlyphEditContext{
         this.editingFile = AafScanner.read(editingFileRaw);
     }
 
-    public void pushAction(Action action){
+    public void pushAction(EditGlyphAction action){
         if(actionStack.size() == ACTION_STACK_SIZE) actionStack.removeLast();
         actionStack.push(action);
     }
 
-    public Action popAction(){
+    public EditGlyphAction popAction(){
         return actionStack.pop();
     }
 
-    public void executeAction(Action action){
+    public void executeAction(EditGlyphAction action){
         this.executeAction(action, null);
     }
 
-    public void executeAction(Action action, Supplier<Event> eventSupplier){
+    public void executeAction(EditGlyphAction action, Supplier<Event> eventSupplier){
         this.pushAction(action);
         action.run();
         Optional.ofNullable(eventSupplier).map(Supplier::get)

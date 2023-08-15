@@ -1,6 +1,7 @@
 package aliensarray.fo.aaf.editor.app;
 
 import aliensarray.fo.aaf.editor.app.actions.Action;
+import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
 import aliensarray.lucii7vel.listen2j.Event;
 import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import org.junit.jupiter.api.Test;
@@ -38,8 +39,8 @@ class GlyphEditContextTest{
     @Test
     void actionStackTest(){
 
-        Action firstAction = new TestAction();
-        Action secondAction = new TestAction();
+        EditGlyphAction firstAction = new EditGlyphAction((short)1, new TestAction());
+        EditGlyphAction secondAction = new EditGlyphAction((short)1, new TestAction());
 
         GlyphEditContext glyphEditContext = new GlyphEditContext();
 
@@ -51,7 +52,7 @@ class GlyphEditContextTest{
 
         glyphEditContext.pushAction(firstAction);
         for(int i = 0; i < GlyphEditContext.ACTION_STACK_SIZE; i++){
-            glyphEditContext.pushAction(new TestAction());
+            glyphEditContext.pushAction(new EditGlyphAction((short)1, new TestAction()));
         }
 
         Action lastExtracted = null;
@@ -67,7 +68,7 @@ class GlyphEditContextTest{
 
         GlyphEditContext testContext = new GlyphEditContext();
         assertTrue(testContext.isActionsStackEmpty());
-        testContext.pushAction(new TestAction());
+        testContext.pushAction(new EditGlyphAction((short)1, new TestAction()));
         assertFalse(testContext.isActionsStackEmpty());
 
     }
@@ -80,7 +81,7 @@ class GlyphEditContextTest{
 
         GlyphEditContext context = new GlyphEditContext();
         ReactionEngine.onEvent(TestEvent.class).exec(event -> eventIsThrown.set(true));
-        context.executeAction(testAction, TestEvent::new);
+        context.executeAction(new EditGlyphAction((short)1, testAction), TestEvent::new);
         assertTrue(testAction.isExecuted());
         assertTrue(eventIsThrown.get());
 
