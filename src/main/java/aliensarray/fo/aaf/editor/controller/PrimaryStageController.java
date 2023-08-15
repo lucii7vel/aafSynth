@@ -5,9 +5,11 @@ import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
 import aliensarray.fo.aaf.editor.app.actions.ChangeGlyphPixelValue;
+import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
+import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Parent;
@@ -126,9 +128,13 @@ public class PrimaryStageController{
                                 y,
                                 x,
                                 (byte)ColorPalette.colorToNumb(color)
-                        )
+                        ),
+                        () -> new GlyphUpdateEvent(charsetPane.selectedItemProperty().get().shortValue())
                 )
         );
+
+        ReactionEngine.onEvent(GlyphUpdateEvent.class)
+                .exec(event -> reloadSymbolPreview(charsetPane.selectedItemProperty().get()));
 
     }
 
