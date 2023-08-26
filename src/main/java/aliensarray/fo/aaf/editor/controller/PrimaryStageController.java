@@ -1,6 +1,7 @@
 package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.SymbolDescription;
+import aliensarray.fo.aaf.editor.app.AppPreferences;
 import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.ImageGenerator;
@@ -89,8 +90,10 @@ public class PrimaryStageController{
             if(newVal!=null){
                 charsetPaneArea.setVisible(true);
                 charsetPane.charsetProperty().setValue(newVal);
+                AppPreferences.getInstance().setLastCodePage(newVal);
             }else charsetPaneArea.setVisible(false);
         });
+        codePageSelector.getSelectionModel().select(AppPreferences.getInstance().getLastCodePage());
 
 
         symbolDescOptionsController.widthProperty().addListener((obs, oldVal, newVal) -> {

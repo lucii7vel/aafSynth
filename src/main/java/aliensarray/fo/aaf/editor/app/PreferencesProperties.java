@@ -9,6 +9,8 @@ public class PreferencesProperties{
 
     static final String PREF_LAST_LOCATION = "LAST_FILE_LOCATION";
 
+    static final String PREF_LAST_CODE_PAGE = "LAST_CODE_PAGE";
+
     private PreferencesProperties(){}
 
 }

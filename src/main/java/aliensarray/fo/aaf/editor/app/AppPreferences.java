@@ -2,6 +2,7 @@ package aliensarray.fo.aaf.editor.app;
 
 import org.slf4j.LoggerFactory;
 
+import java.nio.charset.Charset;
 import java.util.Locale;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
@@ -56,6 +57,15 @@ public class AppPreferences{
 
     public void setLastLocation(String path){
         preferences.put(PreferencesProperties.PREF_LAST_LOCATION, path);
+    }
+
+    public Charset getLastCodePage(){
+        String charsetName = preferences.get(PreferencesProperties.PREF_LAST_CODE_PAGE, Charset.defaultCharset().name());
+        return Charset.forName(charsetName);
+    }
+
+    public void setLastCodePage(Charset codePage){
+        preferences.put(PreferencesProperties.PREF_LAST_CODE_PAGE, codePage.name());
     }
 
 }
