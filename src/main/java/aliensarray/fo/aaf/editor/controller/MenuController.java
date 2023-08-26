@@ -2,8 +2,6 @@ package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
-import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
-import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
@@ -51,6 +49,10 @@ public class MenuController{
     private boolean isUndoActionsAvailable(){
         Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
         return editContext.isPresent() && !editContext.get().isActionsStackEmpty();
+    }
+
+    public void undo(){
+        this.undoItem.fire();
     }
 
 }

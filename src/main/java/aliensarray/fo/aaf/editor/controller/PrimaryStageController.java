@@ -18,6 +18,9 @@ import javafx.scene.Parent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -66,7 +69,13 @@ public class PrimaryStageController{
     @FXML
     private void initialize(){
 
-        rootPane.sceneProperty().addListener((obs, oldVal, newVal) -> new JMetro(Style.DARK).setScene(newVal));
+        rootPane.sceneProperty().addListener((obs, oldVal, newVal) -> {
+            new JMetro(Style.DARK).setScene(newVal);
+            newVal.getAccelerators().put(
+                    new KeyCodeCombination(KeyCode.Z, KeyCombination.SHORTCUT_DOWN),
+                    () -> menuController.undo()
+            );
+        });
 
         DefaultMenuActionsExecutor menuActionsExecutor = new DefaultMenuActionsExecutor(() -> (Stage)rootPane.getScene().getWindow());
 
