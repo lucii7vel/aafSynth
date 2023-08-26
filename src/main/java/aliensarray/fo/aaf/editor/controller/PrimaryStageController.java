@@ -141,14 +141,17 @@ public class PrimaryStageController{
         );
 
         ReactionEngine.onEvent(GlyphUpdateEvent.class)
-                .exec(event -> reloadSymbolPreview(charsetPane.selectedItemProperty().get()));
+                .exec(event -> reloadSymbolPreview(event.getUpdatedGlyphIndex()));
 
     }
 
     private void reloadSymbolPreview(int index){
-        editImageAreaController.setImage(
-                ImageGenerator.get(glyphEditContext.getEditingFile().getGlyphs().get(index))
-        );
+        if(index != charsetPane.selectedItemProperty().get()) charsetPane.selectSymbol(index);
+        else{
+            editImageAreaController.setImage(
+                    ImageGenerator.get(glyphEditContext.getEditingFile().getGlyphs().get(index))
+            );
+        }
     }
 
 }

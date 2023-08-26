@@ -24,9 +24,12 @@ public class CharsetPane extends GridPane{
     private final ReadOnlyObjectWrapper<Integer> selectedItemProperty;
     private final Function<Character, Button> buttonFactory;
 
+    private final AtomicInteger symbolsCount;
+
     public CharsetPane(){
         charsetProperty = new SimpleObjectProperty<>();
         selectedItemProperty = new ReadOnlyObjectWrapper<>();
+        symbolsCount = new AtomicInteger();
         this.buttonFactory = new SymbolButtonFactory();
         charsetProperty.addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
@@ -46,6 +49,7 @@ public class CharsetPane extends GridPane{
                         column = 0;
                     }
                 }
+                symbolsCount.set(symbolCounter.get());
             }
         });
     }
@@ -58,6 +62,11 @@ public class CharsetPane extends GridPane{
 
     public ReadOnlyObjectProperty<Integer> selectedItemProperty(){
         return this.selectedItemProperty.getReadOnlyProperty();
+    }
+
+    public void selectSymbol(int i){
+        if(i < 0 || i > symbolsCount.get()) throw new IllegalArgumentException("Invalid index for charset symbol");
+        this.selectedItemProperty.set(i);
     }
 
 }
