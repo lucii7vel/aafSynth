@@ -2,6 +2,10 @@ package aliensarray.fo.aaf.editor.app.actions;
 
 import aliensarray.fo.aaf.SymbolGlyph;
 
+/**
+ * @deprecated use actions with file accessor instead
+ */
+@Deprecated(forRemoval = false)
 public class ChangeGlyphPixelValue implements Action{
 
     private final SymbolGlyph glyph;

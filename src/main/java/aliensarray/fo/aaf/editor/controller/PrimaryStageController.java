@@ -1,12 +1,10 @@
 package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.SymbolDescription;
-import aliensarray.fo.aaf.editor.app.AppPreferences;
-import aliensarray.fo.aaf.editor.app.ApplicationContext;
-import aliensarray.fo.aaf.editor.app.GlyphEditContext;
-import aliensarray.fo.aaf.editor.app.ImageGenerator;
-import aliensarray.fo.aaf.editor.app.actions.ChangeGlyphPixelValue;
+import aliensarray.fo.aaf.editor.app.*;
+import aliensarray.fo.aaf.editor.app.actions.ChangeAafFileGlyphPixelValue;
 import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
+import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
@@ -15,6 +13,7 @@ import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
@@ -75,6 +74,7 @@ public class PrimaryStageController{
                     new KeyCodeCombination(KeyCode.Z, KeyCombination.SHORTCUT_DOWN),
                     () -> menuController.undo()
             );
+            ReactionEngine.onEvent(FileModificationEvent.class).exec(event -> this.updateTitle(newVal));
         });
 
         DefaultMenuActionsExecutor menuActionsExecutor = new DefaultMenuActionsExecutor(() -> (Stage)rootPane.getScene().getWindow());
@@ -106,25 +106,29 @@ public class PrimaryStageController{
 
 
         symbolDescOptionsController.widthProperty().addListener((obs, oldVal, newVal) -> {
-            glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setWidth(newVal.shortValue());
+            glyphEditContext.getFileAccessor().modify(aaf ->
+                aaf.getGlyphs().get(charsetPane.selectedItemProperty().get()).setWidth(newVal.shortValue())
+            );
             reloadSymbolPreview(charsetPane.selectedItemProperty().get());
         });
 
         symbolDescOptionsController.heightProperty().addListener((obs, oldVal, newVal) -> {
-            glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()).setHeight(newVal.shortValue());
+            glyphEditContext.getFileAccessor().modify(aaf ->
+                    aaf.getGlyphs().get(charsetPane.selectedItemProperty().get()).setHeight(newVal.shortValue())
+            );
             reloadSymbolPreview(charsetPane.selectedItemProperty().get());
         });
 
         charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
                 editImageAreaController.setImage(
-                        ImageGenerator.get(glyphEditContext.getEditingFile().getGlyphs().get(newVal)));
+                        ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(newVal)));
 
                 reloadSymbolPreview(newVal);
 
-                Optional.ofNullable(glyphEditContext.getEditingFile()).ifPresentOrElse(
-                        file -> {
-                            SymbolDescription desc = file.getGlyphs().get(newVal).getDescription();
+                Optional.ofNullable(glyphEditContext.getFileAccessor()).ifPresentOrElse(
+                        fileAccessor -> {
+                            SymbolDescription desc = fileAccessor.getGlyph(newVal).getDescription();
                             symbolDescOptionsController.setWidth((int) desc.getWidth());
                             symbolDescOptionsController.setHeight((int) desc.getHeight());
                             symbolDescOptionsController.disableControls(false);
@@ -138,8 +142,9 @@ public class PrimaryStageController{
                 this.glyphEditContext.executeAction(
                         new EditGlyphAction(
                                 charsetPane.selectedItemProperty().get().shortValue(),
-                                new ChangeGlyphPixelValue(
-                                        glyphEditContext.getEditingFile().getGlyphs().get(charsetPane.selectedItemProperty().get()),
+                                new ChangeAafFileGlyphPixelValue(
+                                        glyphEditContext.getFileAccessor(),
+                                        charsetPane.selectedItemProperty().get().shortValue(),
                                         y,
                                         x,
                                         (byte)ColorPalette.colorToNumb(color)
@@ -158,9 +163,17 @@ public class PrimaryStageController{
         if(index != charsetPane.selectedItemProperty().get()) charsetPane.selectSymbol(index);
         else{
             editImageAreaController.setImage(
-                    ImageGenerator.get(glyphEditContext.getEditingFile().getGlyphs().get(index))
+                    ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(index))
             );
         }
+    }
+
+    private void updateTitle(Scene scene){
+        String title = Optional.ofNullable(glyphEditContext)
+                .map(GlyphEditContext::getFileAccessor)
+                .map(FileAccessor::getFileName)
+                .orElse("");
+        ((Stage)scene.getWindow()).setTitle(title);
     }
 
 }

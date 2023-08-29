@@ -2,12 +2,12 @@ package aliensarray.fo.aaf.editor.app;
 
 import aliensarray.fo.aaf.AafFile;
 import aliensarray.fo.aaf.AafScanner;
-import aliensarray.fo.aaf.editor.app.actions.Action;
 import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
 import aliensarray.lucii7vel.listen2j.Event;
 
 import java.io.File;
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
 import java.util.Deque;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentLinkedDeque;
@@ -18,7 +18,6 @@ public class GlyphEditContext{
     public static final int ACTION_STACK_SIZE = 32;
 
     private final Deque<EditGlyphAction> actionStack;
-
     private File editingFileRaw;
     private AafFile editingFile;
 
@@ -26,17 +25,20 @@ public class GlyphEditContext{
         actionStack = new ConcurrentLinkedDeque<>();
     }
 
-    public AafFile getEditingFile(){
-        return editingFile;
-    }
-
-    public File getEditingFileRaw(){
-        return editingFileRaw;
-    }
+    private FileAccessor fileAccessor;
 
     public void setEditingFileRaw(File editingFileRaw) throws IOException{
         this.editingFileRaw = editingFileRaw;
         this.editingFile = AafScanner.read(editingFileRaw);
+        try{
+            this.fileAccessor = new FileAccessor(editingFileRaw);
+        }catch(NoSuchAlgorithmException e){
+            e.printStackTrace();
+        }
+    }
+
+    public FileAccessor getFileAccessor(){
+        return this.fileAccessor;
     }
 
     public void pushAction(EditGlyphAction action){

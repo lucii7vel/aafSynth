@@ -66,7 +66,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
     private void saveFile(File file){
 
         try(FileOutputStream fileOs = new FileOutputStream(file)){
-            fileOs.write(getGlyphEditContext().getEditingFile().getBytes());
+            fileOs.write(getGlyphEditContext().getFileAccessor().getBytes());
         }catch(IOException e){
             LoggerFactory.getLogger(this.getClass()).error("Can't save file", e);
             new Alert(Alert.AlertType.ERROR, Localization.get("ui.messages.error.io.exception"), ButtonType.OK)
@@ -77,7 +77,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
 
     @Override
     public void saveFile(ActionEvent event){
-        this.saveFile(getGlyphEditContext().getEditingFileRaw());
+        this.saveFile(getGlyphEditContext().getFileAccessor().getOriginalFile());
     }
 
     @Override

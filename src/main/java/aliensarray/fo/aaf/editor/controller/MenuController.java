@@ -43,7 +43,7 @@ public class MenuController{
 
     private boolean isFileOpened(){
         Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
-        return editContext.isPresent() && editContext.get().getEditingFile() != null;
+        return editContext.isPresent() && editContext.get().getFileAccessor() != null;
     }
 
     private boolean isUndoActionsAvailable(){
