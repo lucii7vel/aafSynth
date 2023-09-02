@@ -86,6 +86,7 @@
                 <CharsetPane fx:id="charsetPane" styleClass="app-background" alignment="CENTER"/>
             </ScrollPane>
             <fx:include source="symbol_desc_options.fxml" fx:id="symbolDescOptions"/>
+            <fx:include source="copy_controls_pane.fxml"/>
         </VBox>
     </right>
 
