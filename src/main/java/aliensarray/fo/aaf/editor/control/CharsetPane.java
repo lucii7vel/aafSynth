@@ -64,6 +64,10 @@ public class CharsetPane extends GridPane{
         return this.selectedItemProperty.getReadOnlyProperty();
     }
 
+    public int getSelectedIndex(){
+        return this.selectedItemProperty.get();
+    }
+
     public void selectSymbol(int i){
         if(i < 0 || i > symbolsCount.get()) throw new IllegalArgumentException("Invalid index for charset symbol");
         this.selectedItemProperty.set(i);
