@@ -84,6 +84,7 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
     public void saveFileAs(ActionEvent event){
 
         FileChooser fileChooser = createFileChooser();
+        fileChooser.setInitialFileName(getGlyphEditContext().getFileAccessor().getFileName());
 
         Optional<File> fileOpt = Optional.ofNullable(fileChooser.showSaveDialog(ownerSupplier.get()));
         fileOpt.ifPresent(this::saveFile);
