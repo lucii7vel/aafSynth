@@ -49,6 +49,10 @@ public class FileAccessor{
     }
 
     public String getFileName(){
+        return originalFile.getName();
+    }
+
+    public String getFileNameWithModifiedMarker(){
         return String.format("%s%s", isModified() ? "*" : "", originalFile.getName());
     }
 

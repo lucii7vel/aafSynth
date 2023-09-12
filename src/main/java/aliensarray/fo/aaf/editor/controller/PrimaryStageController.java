@@ -192,7 +192,7 @@ public class PrimaryStageController{
     private void updateTitle(Scene scene){
         String title = Optional.ofNullable(glyphEditContext)
                 .map(GlyphEditContext::getFileAccessor)
-                .map(FileAccessor::getFileName)
+                .map(FileAccessor::getFileNameWithModifiedMarker)
                 .orElse("");
         ((Stage)scene.getWindow()).setTitle(title);
     }
