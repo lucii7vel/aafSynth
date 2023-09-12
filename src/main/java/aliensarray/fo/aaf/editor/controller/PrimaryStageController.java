@@ -1,14 +1,17 @@
 package aliensarray.fo.aaf.editor.controller;
 
 import aliensarray.fo.aaf.SymbolDescription;
+import aliensarray.fo.aaf.SymbolGlyph;
 import aliensarray.fo.aaf.editor.app.*;
 import aliensarray.fo.aaf.editor.app.actions.ChangeAafFileGlyphPixelValue;
 import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
+import aliensarray.fo.aaf.editor.app.actions.GlyphMergeAction;
 import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
+import aliensarray.fo.aaf.editor.util.GlyphMerger;
 import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -54,6 +57,7 @@ public class PrimaryStageController{
     @FXML private CharsetPane charsetPane;
 
     @FXML private SymbolDescOptionsController symbolDescOptionsController;
+    @FXML private CopyControlsPaneController<SymbolGlyph> symbolCopyController;
 
     @FXML private EditImageAreaController editImageAreaController;
 
@@ -154,8 +158,25 @@ public class PrimaryStageController{
                 )
         );
 
+        symbolCopyController.setCopySource(() -> glyphEditContext.getFileAccessor().getGlyph(charsetPane.getSelectedIndex()));
+        symbolCopyController.setPreviewFactory(glyph -> ImageResampler.resample(ImageGenerator.get(glyph), 10f));
+        symbolCopyController.setOnPaste(glyph -> {
+            final short index = (short)charsetPane.getSelectedIndex();
+            glyphEditContext.executeAction(new EditGlyphAction(
+                    index,
+                    new GlyphMergeAction(
+                            glyphEditContext.getFileAccessor(),
+                            index,
+                            glyph
+                    )
+            ));
+        });
+
         ReactionEngine.onEvent(GlyphUpdateEvent.class)
                 .exec(event -> reloadSymbolPreview(event.getUpdatedGlyphIndex()));
+
+        ReactionEngine.onEvent(FileModificationEvent.class)
+                .exec(event -> reloadSymbolPreview(charsetPane.getSelectedIndex()));
 
     }
 
