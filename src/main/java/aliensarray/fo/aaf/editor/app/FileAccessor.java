@@ -7,6 +7,7 @@ import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.util.FileContentComparator;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 import java.util.LinkedList;
@@ -19,33 +20,20 @@ public class FileAccessor{
     private final File originalFile;
     private final AafFile aafFile;
     private final FileContentComparator fileContentComparator;
-    private final List<Consumer<Boolean>> onFileModifiedStateChangeConsumers;
-    private final AtomicReference<Boolean> fileModifiedState;
 
     public FileAccessor(File originalFile) throws IOException, NoSuchAlgorithmException{
         this.originalFile = originalFile;
         this.aafFile = AafScanner.read(originalFile);
         this.fileContentComparator = new FileContentComparator(originalFile);
-        this.onFileModifiedStateChangeConsumers = new LinkedList<>();
-        this.fileModifiedState = new AtomicReference<>(fileContentComparator.isEqual(aafFile.getBytes()));
     }
 
     public void modify(Consumer<AafFile> modifyAction){
         modifyAction.accept(this.aafFile);
-        final boolean isModified = !fileContentComparator.isEqual(aafFile.getBytes());
-        if(isModified != Boolean.TRUE.equals(fileModifiedState.get())){
-            fileModifiedState.set(isModified);
-            onFileModifiedStateChangeConsumers.forEach(consumer -> consumer.accept(isModified));
-        }
         new FileModificationEvent().throwEvent();
     }
 
-    public void setOnFileModifiedStateChange(Consumer<Boolean> onFileModifiedStateChange){
-        this.onFileModifiedStateChangeConsumers.add(onFileModifiedStateChange);
-    }
-
     public boolean isModified(){
-        return fileModifiedState.get();
+        return !fileContentComparator.isEqual(aafFile.getBytes());
     }
 
     public String getFileName(){
@@ -62,6 +50,13 @@ public class FileAccessor{
 
     public File getOriginalFile(){
         return this.originalFile;
+    }
+
+    public void save() throws IOException{
+        try(FileOutputStream fileOs = new FileOutputStream(originalFile)){
+            fileOs.write(this.getBytes());
+            fileContentComparator.update();
+        }
     }
 
     public byte[] getBytes(){
