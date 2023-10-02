@@ -4,6 +4,7 @@ import aliensarray.fo.aaf.editor.app.ApplicationContext;
 import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import aliensarray.fo.aaf.editor.app.AppPreferences;
 import aliensarray.fo.aaf.editor.app.Localization;
+import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.controller.menu.actions.DefaultUndoAction;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
@@ -68,16 +69,25 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
         try(FileOutputStream fileOs = new FileOutputStream(file)){
             fileOs.write(getGlyphEditContext().getFileAccessor().getBytes());
         }catch(IOException e){
-            LoggerFactory.getLogger(this.getClass()).error("Can't save file", e);
-            new Alert(Alert.AlertType.ERROR, Localization.get("ui.messages.error.io.exception"), ButtonType.OK)
-                    .showAndWait();
+            parseFileIOException(e);
         }
 
     }
 
+    private void parseFileIOException(IOException e){
+        LoggerFactory.getLogger(this.getClass()).error("Can't save file", e);
+        new Alert(Alert.AlertType.ERROR, Localization.get("ui.messages.error.io.exception"), ButtonType.OK)
+                .showAndWait();
+    }
+
     @Override
     public void saveFile(ActionEvent event){
-        this.saveFile(getGlyphEditContext().getFileAccessor().getOriginalFile());
+        try{
+            getGlyphEditContext().getFileAccessor().save();
+        }catch(IOException e){
+            parseFileIOException(e);
+        }
+        new FileModificationEvent().throwEvent();
     }
 
     @Override
