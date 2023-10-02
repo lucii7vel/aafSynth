@@ -2,18 +2,14 @@ package aliensarray.fo.aaf.editor.util;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.security.NoSuchAlgorithmException;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class FileContentComparatorTest{
 
-    @Test
+    @Test //a equals c and not equals b
     void equalsTest() throws IOException, NoSuchAlgorithmException{
 
         File a = new File(this.getClass().getResource("/content_comparator/a").getFile());
@@ -43,6 +39,33 @@ class FileContentComparatorTest{
             assertTrue(cComparator.isEqual(cContent));
 
         }
+
+    }
+
+    @Test
+    void updateTest() throws IOException, NoSuchAlgorithmException{
+
+        File a = new File(this.getClass().getResource("/content_comparator/a").getFile());
+        File temp = new File(a.getParent() + File.separator + "temp");
+        if(temp.exists() || temp.createNewFile()){
+
+            try(FileInputStream originalIO = new FileInputStream(a);
+                FileOutputStream tempIO = new FileOutputStream(temp)){
+
+                byte[] originalContent = originalIO.readAllBytes();
+                tempIO.write(originalContent);
+
+                FileContentComparator tempComparator = new FileContentComparator(temp);
+                assertTrue(tempComparator.isEqual(originalContent));
+
+                tempIO.write(originalContent, 0, originalContent.length/2);
+
+                tempComparator.update();
+                assertFalse(tempComparator.isEqual(originalContent));
+
+            }
+
+        }else fail();
 
     }
 

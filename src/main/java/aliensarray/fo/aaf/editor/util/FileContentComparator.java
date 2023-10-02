@@ -9,12 +9,18 @@ import java.security.NoSuchAlgorithmException;
 
 public class FileContentComparator{
 
+    private final File originalFile;
     private final MessageDigest md;
-    private final String originalHash;
+    private String originalHash;
 
     public FileContentComparator(File originalFile) throws NoSuchAlgorithmException, IOException{
+        this.md = MessageDigest.getInstance("MD5");
+        this.originalFile = originalFile;
+        this.update();
+    }
+
+    public void update() throws IOException{
         try(InputStream fileIs = new FileInputStream(originalFile)){
-            this.md = MessageDigest.getInstance("MD5");
             originalHash = new String(md.digest(fileIs.readAllBytes()));
         }
     }
