@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -97,7 +98,17 @@ public class DefaultMenuActionsExecutor implements MenuActionsExecutor{
         fileChooser.setInitialFileName(getGlyphEditContext().getFileAccessor().getFileName());
 
         Optional<File> fileOpt = Optional.ofNullable(fileChooser.showSaveDialog(ownerSupplier.get()));
-        fileOpt.ifPresent(this::saveFile);
+        if(fileOpt.isEmpty()) return;
+        try{
+            saveFile(fileOpt.get());
+            if(!fileOpt.get().equals(getGlyphEditContext().getFileAccessor().getOriginalFile())){
+                getGlyphEditContext().getFileAccessor().changeFile(fileOpt.get());
+            }
+        }catch(IOException e){
+            parseFileIOException(e);
+        }catch(NoSuchAlgorithmException e){
+            LoggerFactory.getLogger(this.getClass()).error(e.getMessage(), e);
+        }
 
     }
 

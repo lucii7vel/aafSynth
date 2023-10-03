@@ -4,6 +4,8 @@ import aliensarray.fo.aaf.AafScanner;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
 
@@ -46,6 +48,26 @@ class FileAccessorTest{
         assertTrue(testAccessor.isModified());
         testAccessor.save();
         assertFalse(testAccessor.isModified());
+
+    }
+
+    @Test
+    void changeFileTest() throws IOException, NoSuchAlgorithmException{
+
+        File testFile = new File(this.getClass().getResource("/file_accessor/TEST.AAF").getFile());
+        File testChangeFile = new File(testFile.getParent() + File.separator + "TEST_COPY.AAF");
+        if(testChangeFile.exists() || testChangeFile.createNewFile()){
+            try(FileInputStream src = new FileInputStream(testFile);
+                FileOutputStream dst = new FileOutputStream(testChangeFile)){
+                dst.write(src.readAllBytes());
+            }
+            FileAccessor testAccessor = new FileAccessor(testFile);
+            testAccessor.changeFile(testChangeFile);
+
+            assertEquals(testChangeFile, testAccessor.getOriginalFile());
+            assertEquals(testChangeFile.getName(), testAccessor.getFileName());
+
+        }else fail();
 
     }
 

@@ -10,16 +10,13 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 public class FileAccessor{
 
-    private final File originalFile;
+    private File originalFile;
     private final AafFile aafFile;
-    private final FileContentComparator fileContentComparator;
+    private FileContentComparator fileContentComparator;
 
     public FileAccessor(File originalFile) throws IOException, NoSuchAlgorithmException{
         this.originalFile = originalFile;
@@ -34,6 +31,12 @@ public class FileAccessor{
 
     public boolean isModified(){
         return !fileContentComparator.isEqual(aafFile.getBytes());
+    }
+
+    public void changeFile(File file) throws IOException, NoSuchAlgorithmException{
+        this.originalFile = file;
+        this.fileContentComparator = new FileContentComparator(file);
+        new FileModificationEvent().throwEvent();
     }
 
     public String getFileName(){
