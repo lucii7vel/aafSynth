@@ -10,8 +10,8 @@ import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPalettePane;
+import aliensarray.fo.aaf.editor.controller.model.AppShortcuts;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
-import aliensarray.fo.aaf.editor.util.GlyphMerger;
 import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -30,6 +30,7 @@ import jfxtras.styles.jmetro.JMetro;
 import jfxtras.styles.jmetro.Style;
 
 import java.nio.charset.Charset;
+import java.util.List;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 
@@ -72,18 +73,14 @@ public class PrimaryStageController{
     @FXML
     private void initialize(){
 
+        final AppShortcuts appShortcuts = new AppShortcuts(menuController);
+
         rootPane.sceneProperty().addListener((obs, oldVal, newVal) -> {
             new JMetro(Style.DARK).setScene(newVal);
-            newVal.getAccelerators().put(
-                    new KeyCodeCombination(KeyCode.Z, KeyCombination.SHORTCUT_DOWN),
-                    () -> menuController.undo()
-            );
+            appShortcuts.putAccelerators(newVal);
+            menuController.setMenuActionsExecutor(new DefaultMenuActionsExecutor(() -> (Stage)newVal.getWindow()));
             ReactionEngine.onEvent(FileModificationEvent.class).exec(event -> this.updateTitle(newVal));
         });
-
-        DefaultMenuActionsExecutor menuActionsExecutor = new DefaultMenuActionsExecutor(() -> (Stage)rootPane.getScene().getWindow());
-
-        menuController.setMenuActionsExecutor(menuActionsExecutor);
 
         BiConsumer<Pane, Color> colorPresent = (pane, color) ->
             pane.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
