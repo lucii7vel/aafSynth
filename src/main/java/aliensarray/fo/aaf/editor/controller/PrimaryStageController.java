@@ -9,30 +9,23 @@ import aliensarray.fo.aaf.editor.app.actions.GlyphMergeAction;
 import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
-import aliensarray.fo.aaf.editor.control.ColorPalettePane;
+import aliensarray.fo.aaf.editor.control.ColorPaletteBuilder;
 import aliensarray.fo.aaf.editor.controller.model.AppShortcuts;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
 import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyCodeCombination;
-import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import jfxtras.styles.jmetro.JMetro;
 import jfxtras.styles.jmetro.Style;
 
 import java.nio.charset.Charset;
-import java.util.List;
 import java.util.Optional;
-import java.util.function.BiConsumer;
 
 public class PrimaryStageController{
 
@@ -47,11 +40,7 @@ public class PrimaryStageController{
     @FXML private VBox editAreaVBox;
 
     @FXML private HBox palettePlaceholder;
-
-    @FXML private Pane primaryColorPresentation;
-    @FXML private Pane secondaryColorPresentation;
-
-    private ColorPalettePane colorPalettePane;
+    private ColorPaletteController colorPaletteController;
 
     @FXML private ComboBox<Charset> codePageSelector;
     @FXML private ScrollPane charsetPaneArea;
@@ -61,6 +50,8 @@ public class PrimaryStageController{
     @FXML private CopyControlsPaneController<SymbolGlyph> symbolCopyController;
 
     @FXML private EditImageAreaController editImageAreaController;
+
+    private static final int COLOR_PALETTE_WIDTH_IN_BUTTONS = 5;
 
     //only one instance for now while only one tab is available
     private final GlyphEditContext glyphEditContext;
@@ -82,18 +73,16 @@ public class PrimaryStageController{
             ReactionEngine.onEvent(FileModificationEvent.class).exec(event -> this.updateTitle(newVal));
         });
 
-        BiConsumer<Pane, Color> colorPresent = (pane, color) ->
-            pane.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
+        ColorPaletteBuilder colorPaletteBuilder = new ColorPaletteBuilder(
+                ColorPalette.getAvailableColors(),
+                COLOR_PALETTE_WIDTH_IN_BUTTONS
+        );
+        colorPaletteBuilder.build();
+        this.colorPaletteController = colorPaletteBuilder.getController();
+        palettePlaceholder.getChildren().add(colorPaletteBuilder.getPane());
 
-        colorPalettePane = new ColorPalettePane(ColorPalette.getAvailableColors());
-        colorPalettePane.colorProperty().addListener((obs, oldVal, newVal) -> colorPresent.accept(primaryColorPresentation, newVal));
-        colorPalettePane.secondaryColorProperty().addListener((obs, oldVal, newVal) -> colorPresent.accept(secondaryColorPresentation, newVal));
-        colorPresent.accept(primaryColorPresentation, colorPalettePane.colorProperty().get());
-        colorPresent.accept(secondaryColorPresentation, colorPalettePane.secondaryColorProperty().get());
-        palettePlaceholder.getChildren().add(colorPalettePane);
-
-        editImageAreaController.primaryColorProperty().bind(colorPalettePane.colorProperty());
-        editImageAreaController.secondaryColorProperty().bind(colorPalettePane.secondaryColorProperty());
+        editImageAreaController.primaryColorProperty().bind(colorPaletteController.colorProperty());
+        editImageAreaController.secondaryColorProperty().bind(colorPaletteController.secondaryColorProperty());
 
         codePageSelector.getItems().addAll(Charset.availableCharsets().values());
         codePageSelector.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
