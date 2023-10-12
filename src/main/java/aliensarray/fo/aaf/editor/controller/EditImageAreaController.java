@@ -25,6 +25,9 @@ public class EditImageAreaController{
 
     private static final int DEFAULT_IMAGE_SCALE = 50;
 
+    private static final int MAX_IMAGE_SCALE = 100;
+    private static final int MIN_IMAGE_SCALE = 25;
+
     @FXML private ScrollPane editAreaScrollPane;
     @FXML private VBox editAreaVBox;
     @FXML private HBox editAreaHBox;
@@ -78,6 +81,11 @@ public class EditImageAreaController{
             }
         });
 
+        editAreaScaleProperty.addListener((obs, oldVal, newVal) -> {
+            if(newVal.intValue() < MIN_IMAGE_SCALE) editAreaScaleProperty.setValue(MIN_IMAGE_SCALE);
+            else if(newVal.intValue() > MAX_IMAGE_SCALE) editAreaScaleProperty.setValue(MAX_IMAGE_SCALE);
+        });
+
         imageView.imageProperty().addListener((obs, oldVal, newVal) ->
             Optional.ofNullable(editImageOriginal.get())
                     .ifPresent(origin -> {
@@ -88,7 +96,7 @@ public class EditImageAreaController{
 
         editImageOriginal.addListener((obs, oldVal, newVal) -> {
             if(newVal != null){
-                imageView.setImage(ImageResampler.resample(newVal, DEFAULT_IMAGE_SCALE));
+                imageView.setImage(ImageResampler.resample(newVal, (float)editAreaScaleProperty.get()));
             }
         });
 
@@ -135,7 +143,7 @@ public class EditImageAreaController{
 
     public void draw(int x, int  y, Color color){
         editImageOriginal.get().getPixelWriter().setColor(x, y, color);
-        imageView.setImage(ImageResampler.resample(editImageOriginal.get(), (float) editAreaScaleProperty.get()));
+        imageView.setImage(ImageResampler.resample(editImageOriginal.get(), (float)editAreaScaleProperty.get()));
     }
 
     public ObjectProperty<Color> primaryColorProperty(){
