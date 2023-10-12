@@ -36,10 +36,6 @@ public class EditImageAreaController{
     private PointTranslator yTranslator;
     private final ObjectProperty<Color> primaryColorProperty;
     private final ObjectProperty<Color> secondaryColorProperty;
-    public interface ClickHandler{
-        void handle(int x, int y, Color color);
-    }
-    private ClickHandler onClickHandler;
 
     public interface DrawHandler{
         void handle(Set<PixelDrawTarget> drawTargets);
@@ -115,8 +111,7 @@ public class EditImageAreaController{
         imageView.addEventFilter(MouseEvent.MOUSE_EXITED, e -> isMouseInsideEditArea = false);
 
         imageView.setOnMouseReleased(e -> {
-            Optional.ofNullable(onClickHandler).ifPresent(handler ->
-                    drawTargets.forEach(target -> handler.handle(target.x(), target.y(), target.color())));
+            Optional.ofNullable(drawHandler).ifPresent(handler -> handler.handle(drawTargets));
             drawTargets.clear();
         });
 
@@ -149,14 +144,6 @@ public class EditImageAreaController{
 
     public ObjectProperty<Color> secondaryColorProperty(){
         return this.secondaryColorProperty;
-    }
-
-    /**
-     * @deprecated replace with DrawHandler
-     */
-    @Deprecated(forRemoval = true)
-    public void setOnClickHandler(ClickHandler onClickHandler){
-        this.onClickHandler = onClickHandler;
     }
 
     public void setDrawHandler(DrawHandler drawHandler){

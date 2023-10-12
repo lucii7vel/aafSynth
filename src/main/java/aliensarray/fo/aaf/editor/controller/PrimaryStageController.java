@@ -3,9 +3,7 @@ package aliensarray.fo.aaf.editor.controller;
 import aliensarray.fo.aaf.SymbolDescription;
 import aliensarray.fo.aaf.SymbolGlyph;
 import aliensarray.fo.aaf.editor.app.*;
-import aliensarray.fo.aaf.editor.app.actions.ChangeAafFileGlyphPixelValue;
-import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
-import aliensarray.fo.aaf.editor.app.actions.GlyphMergeAction;
+import aliensarray.fo.aaf.editor.app.actions.*;
 import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
 import aliensarray.fo.aaf.editor.control.CharsetPane;
@@ -128,21 +126,23 @@ public class PrimaryStageController{
             }
         });
 
-        editImageAreaController.setOnClickHandler((x, y, color) ->
-                this.glyphEditContext.executeAction(
-                        new EditGlyphAction(
-                                charsetPane.selectedItemProperty().get().shortValue(),
-                                new ChangeAafFileGlyphPixelValue(
-                                        glyphEditContext.getFileAccessor(),
-                                        charsetPane.selectedItemProperty().get().shortValue(),
-                                        y,
-                                        x,
-                                        (byte)ColorPalette.colorToNumb(color)
-                                )
-                        ),
-                        () -> new GlyphUpdateEvent(charsetPane.selectedItemProperty().get().shortValue())
-                )
-        );
+        editImageAreaController.setDrawHandler(drawTargets -> {
+            this.glyphEditContext.executeAction(
+                    new EditGlyphAction(
+                            charsetPane.selectedItemProperty().get().shortValue(),
+                            new ActionChain(drawTargets.stream()
+                                    .map(pdt -> new ChangeAafFileGlyphPixelValue(
+                                            glyphEditContext.getFileAccessor(),
+                                            charsetPane.selectedItemProperty().get().shortValue(),
+                                            pdt.y(),
+                                            pdt.x(),
+                                            (byte)ColorPalette.colorToNumb(pdt.color())
+                                    ))
+                                    .map(Action.class::cast)
+                                    .toArray(Action[]::new))
+                    )
+            );
+        });
 
         symbolCopyController.setCopySource(() -> glyphEditContext.getFileAccessor().getGlyph(charsetPane.getSelectedIndex()));
         symbolCopyController.setPreviewFactory(glyph -> ImageResampler.resample(ImageGenerator.get(glyph), 10f));
