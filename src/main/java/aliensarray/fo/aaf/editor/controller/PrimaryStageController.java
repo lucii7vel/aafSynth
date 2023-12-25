@@ -183,4 +183,8 @@ public class PrimaryStageController{
         ((Stage)scene.getWindow()).setTitle(title);
     }
 
+    public FileAccessor getEditFileAccessor(){
+        return glyphEditContext.getFileAccessor();
+    }
+
 }

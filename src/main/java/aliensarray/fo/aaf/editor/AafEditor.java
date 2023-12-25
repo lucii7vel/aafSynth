@@ -1,5 +1,7 @@
 package aliensarray.fo.aaf.editor;
 
+import aliensarray.fo.aaf.editor.controller.PrimaryStageController;
+import aliensarray.fo.aaf.editor.event.UnsavedChangesCheckHandler;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -29,11 +31,14 @@ public class AafEditor extends Application{
             Optional<URL> fxml =  Optional.ofNullable(AafEditor.class.getResource(PRIMARY_STAGE_RES));
             if(fxml.isEmpty()) throw new FileNotFoundException();
 
-            Parent root = FXMLLoader.load(fxml.get(), strings);
+            FXMLLoader fxmlLoader = new FXMLLoader(fxml.get(), strings);
+            Parent root = fxmlLoader.load();
+            PrimaryStageController controller = fxmlLoader.getController();
 
             Scene scene = new Scene(root, DEFAULT_STAGE_WIDTH, DEFAULT_STAGE_HEIGHT);
             primaryStage.setScene(scene);
             primaryStage.setMinWidth(600);
+            primaryStage.setOnCloseRequest(new UnsavedChangesCheckHandler(controller::getEditFileAccessor));
             primaryStage.show();
 
         }catch(IOException e){
