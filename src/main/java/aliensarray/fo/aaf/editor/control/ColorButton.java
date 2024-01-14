@@ -52,4 +52,8 @@ public class ColorButton extends Button{
 
     }
 
+    public Color getColor(){
+        return this.colorProperty.get();
+    }
+
 }

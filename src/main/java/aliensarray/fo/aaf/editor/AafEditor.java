@@ -1,11 +1,13 @@
 package aliensarray.fo.aaf.editor;
 
 import aliensarray.fo.aaf.editor.controller.PrimaryStageController;
+import aliensarray.fo.aaf.editor.event.HotKeysEventHandler;
 import aliensarray.fo.aaf.editor.event.UnsavedChangesCheckHandler;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import org.slf4j.LoggerFactory;
 
@@ -38,6 +40,7 @@ public class AafEditor extends Application{
             Scene scene = new Scene(root, DEFAULT_STAGE_WIDTH, DEFAULT_STAGE_HEIGHT);
             primaryStage.setScene(scene);
             primaryStage.setMinWidth(600);
+            scene.addEventFilter(KeyEvent.KEY_PRESSED, new HotKeysEventHandler());
             primaryStage.setOnCloseRequest(new UnsavedChangesCheckHandler(controller::getEditFileAccessor));
             primaryStage.show();
 

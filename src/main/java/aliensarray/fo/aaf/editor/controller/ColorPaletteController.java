@@ -51,4 +51,12 @@ public class ColorPaletteController{
         return secondaryColorProperty.getReadOnlyProperty();
     }
 
+    public void selectPrimaryColor(int i){
+        if(i >= 0 && buttons.size() > i) colorProperty.set(buttons.get(i).getColor());
+    }
+
+    public void selectSecondaryColor(int i){
+        if(i >= 0 && buttons.size() > i) secondaryColorProperty.set(buttons.get(i).getColor());
+    }
+
 }

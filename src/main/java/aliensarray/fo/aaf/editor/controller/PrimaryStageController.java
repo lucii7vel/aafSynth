@@ -10,6 +10,8 @@ import aliensarray.fo.aaf.editor.control.CharsetPane;
 import aliensarray.fo.aaf.editor.control.ColorPaletteBuilder;
 import aliensarray.fo.aaf.editor.controller.model.AppShortcuts;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
+import aliensarray.fo.aaf.editor.event.HotKeyEvent;
+import aliensarray.fo.aaf.editor.util.AnyObjectFilter;
 import aliensarray.lucii7vel.listen2j.ReactionEngine;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -17,13 +19,16 @@ import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.*;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import jfxtras.styles.jmetro.JMetro;
 import jfxtras.styles.jmetro.Style;
 
 import java.nio.charset.Charset;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 public class PrimaryStageController{
 
@@ -164,6 +169,9 @@ public class PrimaryStageController{
         ReactionEngine.onEvent(FileModificationEvent.class)
                 .exec(event -> reloadSymbolPreview(charsetPane.getSelectedIndex()));
 
+        ReactionEngine.onEvent(HotKeyEvent.class)
+                .exec(event -> selectColor(event.getKeyEvent()));
+
     }
 
     private void reloadSymbolPreview(int index){
@@ -172,6 +180,18 @@ public class PrimaryStageController{
             editImageAreaController.setImage(
                     ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(index))
             );
+        }
+    }
+
+    private void selectColor(KeyEvent event){
+        Predicate<String> availableButtonsFilter = AnyObjectFilter.of(
+                "0", "1", "2", "3", "4", "5", "6", "7", "8", "9");
+        if(availableButtonsFilter.test(event.getCode().getChar())){
+            int colorIndex = Integer.parseInt(event.getCode().getChar());
+            if(!event.isAltDown())
+                colorPaletteController.selectPrimaryColor(colorIndex);
+            else
+                colorPaletteController.selectSecondaryColor(colorIndex);
         }
     }
 
