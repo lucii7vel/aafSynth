@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import aliensarray.fo.aaf.editor.control.CharsetPane?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import org.controlsfx.control.SearchableComboBox?>
+<?import aliensarray.fo.aaf.editor.control.CharsetSelectControl?>
 <BorderPane xmlns="http://javafx.com/javafx" stylesheets="/style/controls.css"
             xmlns:fx="http://javafx.com/fxml" fx:id="rootPane" styleClass="background"
             fx:controller="aliensarray.fo.aaf.editor.controller.PrimaryStageController" minWidth="600">
@@ -77,9 +77,7 @@
                 <Label text="%ui.tool.symbols.code_page" styleClass="info-label"/>
                 <SearchableComboBox fx:id="codePageSelector" styleClass="app-control"/>
             </HBox>
-            <ScrollPane fx:id="charsetPaneArea" visible="false">
-                <CharsetPane fx:id="charsetPane" styleClass="app-background" alignment="CENTER"/>
-            </ScrollPane>
+            <CharsetSelectControl fx:id="charsetControl" disable="true"/>
             <fx:include source="symbol_desc_options.fxml" fx:id="symbolDescOptions"/>
             <fx:include source="copy_controls_pane.fxml" fx:id="symbolCopy"/>
         </VBox>

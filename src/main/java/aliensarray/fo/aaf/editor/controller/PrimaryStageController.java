@@ -6,7 +6,7 @@ import aliensarray.fo.aaf.editor.app.*;
 import aliensarray.fo.aaf.editor.app.actions.*;
 import aliensarray.fo.aaf.editor.app.event.FileModificationEvent;
 import aliensarray.fo.aaf.editor.app.event.GlyphUpdateEvent;
-import aliensarray.fo.aaf.editor.control.CharsetPane;
+import aliensarray.fo.aaf.editor.control.CharsetSelectControl;
 import aliensarray.fo.aaf.editor.control.ColorPaletteBuilder;
 import aliensarray.fo.aaf.editor.controller.model.AppShortcuts;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
@@ -46,8 +46,7 @@ public class PrimaryStageController{
     private ColorPaletteController colorPaletteController;
 
     @FXML private ComboBox<Charset> codePageSelector;
-    @FXML private ScrollPane charsetPaneArea;
-    @FXML private CharsetPane charsetPane;
+    @FXML private CharsetSelectControl charsetControl;
 
     @FXML private SymbolDescOptionsController symbolDescOptionsController;
     @FXML private CopyControlsPaneController<SymbolGlyph> symbolCopyController;
@@ -90,29 +89,28 @@ public class PrimaryStageController{
         codePageSelector.getItems().addAll(Charset.availableCharsets().values());
         codePageSelector.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
-                charsetPaneArea.setVisible(true);
-                charsetPane.charsetProperty().setValue(newVal);
+                charsetControl.setDisable(false);
+                charsetControl.charsetProperty().setValue(newVal);
                 AppPreferences.getInstance().setLastCodePage(newVal);
-            }else charsetPaneArea.setVisible(false);
+            }
         });
         codePageSelector.getSelectionModel().select(AppPreferences.getInstance().getLastCodePage());
 
-
         symbolDescOptionsController.widthProperty().addListener((obs, oldVal, newVal) -> {
             glyphEditContext.getFileAccessor().modify(aaf ->
-                aaf.getGlyphs().get(charsetPane.selectedItemProperty().get()).setWidth(newVal.shortValue())
+                aaf.getGlyphs().get(charsetControl.selectedItemProperty().get()).setWidth(newVal.shortValue())
             );
-            reloadSymbolPreview(charsetPane.selectedItemProperty().get());
+            reloadSymbolPreview(charsetControl.selectedItemProperty().get());
         });
 
         symbolDescOptionsController.heightProperty().addListener((obs, oldVal, newVal) -> {
             glyphEditContext.getFileAccessor().modify(aaf ->
-                    aaf.getGlyphs().get(charsetPane.selectedItemProperty().get()).setHeight(newVal.shortValue())
+                    aaf.getGlyphs().get(charsetControl.selectedItemProperty().get()).setHeight(newVal.shortValue())
             );
-            reloadSymbolPreview(charsetPane.selectedItemProperty().get());
+            reloadSymbolPreview(charsetControl.selectedItemProperty().get());
         });
 
-        charsetPane.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+        charsetControl.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
                 editImageAreaController.setImage(
                         ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(newVal)));
@@ -134,11 +132,11 @@ public class PrimaryStageController{
         editImageAreaController.setDrawHandler(drawTargets -> {
             this.glyphEditContext.executeAction(
                     new EditGlyphAction(
-                            charsetPane.selectedItemProperty().get().shortValue(),
+                            charsetControl.selectedItemProperty().get().shortValue(),
                             new ActionChain(drawTargets.stream()
                                     .map(pdt -> new ChangeAafFileGlyphPixelValue(
                                             glyphEditContext.getFileAccessor(),
-                                            charsetPane.selectedItemProperty().get().shortValue(),
+                                            charsetControl.selectedItemProperty().get().shortValue(),
                                             pdt.y(),
                                             pdt.x(),
                                             (byte)ColorPalette.colorToNumb(pdt.color())
@@ -149,10 +147,10 @@ public class PrimaryStageController{
             );
         });
 
-        symbolCopyController.setCopySource(() -> glyphEditContext.getFileAccessor().getGlyph(charsetPane.getSelectedIndex()));
+        symbolCopyController.setCopySource(() -> glyphEditContext.getFileAccessor().getGlyph(charsetControl.getSelectedIndex()));
         symbolCopyController.setPreviewFactory(glyph -> ImageResampler.resample(ImageGenerator.get(glyph), 10f));
         symbolCopyController.setOnPaste(glyph -> {
-            final short index = (short)charsetPane.getSelectedIndex();
+            final short index = (short)charsetControl.getSelectedIndex();
             glyphEditContext.executeAction(new EditGlyphAction(
                     index,
                     new GlyphMergeAction(
@@ -167,7 +165,7 @@ public class PrimaryStageController{
                 .exec(event -> reloadSymbolPreview(event.getUpdatedGlyphIndex()));
 
         ReactionEngine.onEvent(FileModificationEvent.class)
-                .exec(event -> reloadSymbolPreview(charsetPane.getSelectedIndex()));
+                .exec(event -> reloadSymbolPreview(charsetControl.getSelectedIndex()));
 
         ReactionEngine.onEvent(HotKeyEvent.class)
                 .exec(event -> selectColor(event.getKeyEvent()));
@@ -175,7 +173,7 @@ public class PrimaryStageController{
     }
 
     private void reloadSymbolPreview(int index){
-        if(index != charsetPane.selectedItemProperty().get()) charsetPane.selectSymbol(index);
+        if(index != charsetControl.selectedItemProperty().get()) charsetControl.selectSymbol(index);
         else{
             editImageAreaController.setImage(
                     ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(index))
