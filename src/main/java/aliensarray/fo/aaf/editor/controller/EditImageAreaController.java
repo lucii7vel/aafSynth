@@ -3,10 +3,7 @@ package aliensarray.fo.aaf.editor.controller;
 import aliensarray.fo.aaf.editor.app.ImageResampler;
 import aliensarray.fo.aaf.editor.control.PointTranslator;
 import aliensarray.fo.aaf.editor.controller.model.PixelDrawTarget;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleDoubleProperty;
-import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.ImageView;
@@ -160,6 +157,10 @@ public class EditImageAreaController{
 
     public void setImage(WritableImage image){
         this.editImageOriginal.set(image);
+    }
+
+    public ReadOnlyBooleanProperty focusedProperty(){
+        return editAreaScrollPane.focusedProperty();
     }
 
 }

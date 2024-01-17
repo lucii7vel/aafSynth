@@ -168,7 +168,9 @@ public class PrimaryStageController{
                 .exec(event -> reloadSymbolPreview(charsetControl.getSelectedIndex()));
 
         ReactionEngine.onEvent(HotKeyEvent.class)
-                .exec(event -> selectColor(event.getKeyEvent()));
+                .exec(event -> {
+                    if(editImageAreaController.focusedProperty().get()) selectColor(event.getKeyEvent());
+                });
 
     }
 
