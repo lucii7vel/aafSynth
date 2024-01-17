@@ -97,7 +97,7 @@ public class EditImageAreaController{
         editImageOriginal.addListener((obs, oldVal, newVal) -> {
             if(newVal != null){
                 imageView.setImage(ImageResampler.resample(newVal, (float)editAreaScaleProperty.get()));
-            }
+            }else imageView.setImage(null);
         });
 
         imageView.setOnMousePressed(e -> {

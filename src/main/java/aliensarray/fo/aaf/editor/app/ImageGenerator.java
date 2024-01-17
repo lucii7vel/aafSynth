@@ -18,6 +18,8 @@ public class ImageGenerator{
 
         SymbolDescription desc = glyph.getDescription();
 
+        if(desc.getWidth() < 1 || desc.getHeight() < 1) return null;
+
         WritableImage writableImage = new WritableImage(desc.getWidth(), desc.getHeight());
         List<Color> colorPalette = ColorPalette.getAvailableColors();
         PixelWriter pixelWriter = writableImage.getPixelWriter();
