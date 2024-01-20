@@ -14,6 +14,10 @@
         </Menu>
         <Menu text="%ui.menu.edit" fx:id="editMenu">
             <MenuItem text="%ui.menu.edit.undo" fx:id="undoItem"/>
+            <Menu text="%ui.menu.transformation" fx:id="transformationMenu">
+                <MenuItem text="%ui.menu.transformation.invert.horizontally" fx:id="invertHorizontallyItem" disable="true"/>
+                <MenuItem text="%ui.menu.transformation.invert.vertically" fx:id="invertVerticallyItem" disable="true"/>
+            </Menu>
         </Menu>
     </MenuBar>
 </AnchorPane>

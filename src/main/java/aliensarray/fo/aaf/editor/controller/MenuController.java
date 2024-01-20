@@ -16,7 +16,9 @@ public class MenuController{
     @FXML private Menu editMenu;
     @FXML private MenuItem undoItem;
 
-    private MenuActionsExecutor actionsExecutor;
+    @FXML public Menu transformationMenu;
+    @FXML public MenuItem invertHorizontallyItem;
+    @FXML public MenuItem invertVerticallyItem;
 
     public void setMenuActionsExecutor(MenuActionsExecutor actionsExecutor){
 
@@ -33,6 +35,15 @@ public class MenuController{
 
         this.editMenu.setOnShowing(event -> this.undoItem.setDisable(ApplicationFilters.getInstance().isActionsStackEmpty()));
         this.undoItem.setOnAction(actionsExecutor::undo);
+
+        this.transformationMenu.setOnShowing(event -> {
+            Stream.of(
+                    invertHorizontallyItem,
+                    invertVerticallyItem
+            ).forEach(menuItem -> menuItem.setDisable(!ApplicationFilters.getInstance().isFileOpened()
+                    || !ApplicationFilters.getInstance().isGlyphEditInAction()));
+            event.consume();
+        });
 
     }
 

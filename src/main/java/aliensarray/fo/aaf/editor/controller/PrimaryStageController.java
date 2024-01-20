@@ -112,6 +112,9 @@ public class PrimaryStageController{
 
         charsetControl.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
+
+                glyphEditContext.setGlyphIndex(newVal);
+
                 editImageAreaController.setImage(
                         ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(newVal)));
 
@@ -124,9 +127,8 @@ public class PrimaryStageController{
                             symbolDescOptionsController.setHeight((int) desc.getHeight());
                             symbolDescOptionsController.disableControls(false);
                         },
-                        () -> symbolDescOptionsController.disableControls(true))
-                ;
-            }
+                        () -> symbolDescOptionsController.disableControls(true));
+            }else glyphEditContext.setGlyphIndex(-1);
         });
 
         editImageAreaController.setDrawHandler(drawTargets -> {

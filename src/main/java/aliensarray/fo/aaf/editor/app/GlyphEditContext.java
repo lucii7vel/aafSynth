@@ -21,8 +21,11 @@ public class GlyphEditContext{
     private File editingFileRaw;
     private AafFile editingFile;
 
+    private int glyphIndex;
+
     public GlyphEditContext(){
         actionStack = new ConcurrentLinkedDeque<>();
+        glyphIndex = -1;
     }
 
     private FileAccessor fileAccessor;
@@ -63,6 +66,14 @@ public class GlyphEditContext{
 
     public boolean isActionsStackEmpty(){
         return actionStack.isEmpty();
+    }
+
+    public void setGlyphIndex(int glyphIndex){
+        this.glyphIndex = glyphIndex;
+    }
+
+    public int getGlyphIndex(){
+        return glyphIndex;
     }
 
 }
