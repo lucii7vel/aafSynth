@@ -1,5 +1,6 @@
 package aliensarray.fo.aaf.editor.controller;
 
+import aliensarray.fo.aaf.editor.controller.model.TransformMenuExecutor;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
@@ -45,6 +46,11 @@ public class MenuController{
             event.consume();
         });
 
+    }
+
+    public void setTransformMenuExecutor(TransformMenuExecutor transformMenuExecutor){
+        this.invertHorizontallyItem.setOnAction(transformMenuExecutor::invertHorizontally);
+        this.invertVerticallyItem.setOnAction(transformMenuExecutor::invertVertically);
     }
 
     public void undo(){

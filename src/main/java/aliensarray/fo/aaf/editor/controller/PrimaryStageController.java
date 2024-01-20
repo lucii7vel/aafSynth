@@ -72,6 +72,7 @@ public class PrimaryStageController{
             new JMetro(Style.DARK).setScene(newVal);
             appShortcuts.putAccelerators(newVal);
             menuController.setMenuActionsExecutor(new DefaultMenuActionsExecutor(() -> (Stage)newVal.getWindow()));
+            menuController.setTransformMenuExecutor(new DefaultTransformMenuExecutor());
             ReactionEngine.onEvent(FileModificationEvent.class).exec(event -> this.updateTitle(newVal));
         });
 
