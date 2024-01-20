@@ -1,12 +1,9 @@
 package aliensarray.fo.aaf.editor.controller;
 
-import aliensarray.fo.aaf.editor.app.ApplicationContext;
-import aliensarray.fo.aaf.editor.app.GlyphEditContext;
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuItem;
 
-import java.util.Optional;
 import java.util.stream.Stream;
 
 public class MenuController{
@@ -23,32 +20,20 @@ public class MenuController{
 
     public void setMenuActionsExecutor(MenuActionsExecutor actionsExecutor){
 
-        this.actionsExecutor = actionsExecutor;
-
         this.fileMenu.setOnShowing(event ->
             Stream.of(
                     this.saveFileItem,
                     this.saveFileAsItem
-            ).forEach(menuItem -> menuItem.setDisable(!isFileOpened()))
+            ).forEach(menuItem -> menuItem.setDisable(!ApplicationFilters.getInstance().isFileOpened()))
         );
 
         openFileItem.setOnAction(actionsExecutor::openFile);
         saveFileItem.setOnAction(actionsExecutor::saveFile);
         saveFileAsItem.setOnAction(actionsExecutor::saveFileAs);
 
-        this.editMenu.setOnShowing(event -> this.undoItem.setDisable(!isUndoActionsAvailable()));
+        this.editMenu.setOnShowing(event -> this.undoItem.setDisable(ApplicationFilters.getInstance().isActionsStackEmpty()));
         this.undoItem.setOnAction(actionsExecutor::undo);
 
-    }
-
-    private boolean isFileOpened(){
-        Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
-        return editContext.isPresent() && editContext.get().getFileAccessor() != null;
-    }
-
-    private boolean isUndoActionsAvailable(){
-        Optional<GlyphEditContext> editContext = Optional.ofNullable(ApplicationContext.getGlyphEditContext());
-        return editContext.isPresent() && !editContext.get().isActionsStackEmpty();
     }
 
     public void undo(){
