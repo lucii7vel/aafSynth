@@ -161,11 +161,14 @@ public class PrimaryStageController{
                             index,
                             glyph
                     )
-            ));
+            ), () -> new GlyphUpdateEvent(index));
         });
 
         ReactionEngine.onEvent(GlyphUpdateEvent.class)
-                .exec(event -> reloadSymbolPreview(event.getUpdatedGlyphIndex()));
+                .exec(event -> {
+                    reloadSymbolPreview(event.getUpdatedGlyphIndex());
+                    updateGlyphControls(event.getUpdatedGlyphIndex());
+                });
 
         ReactionEngine.onEvent(FileModificationEvent.class)
                 .exec(event -> reloadSymbolPreview(charsetControl.getSelectedIndex()));
@@ -184,6 +187,12 @@ public class PrimaryStageController{
                     ImageGenerator.get(glyphEditContext.getFileAccessor().getGlyph(index))
             );
         }
+    }
+
+    private void updateGlyphControls(int index){
+        SymbolGlyph glyph = glyphEditContext.getFileAccessor().getGlyph(index);
+        symbolDescOptionsController.setHeight(glyph.getHeight());
+        symbolDescOptionsController.setWidth(glyph.getWidth());
     }
 
     private void selectColor(KeyEvent event){
