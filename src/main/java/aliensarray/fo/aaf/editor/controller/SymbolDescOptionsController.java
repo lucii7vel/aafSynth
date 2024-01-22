@@ -6,6 +6,8 @@ import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextFormatter;
@@ -16,6 +18,11 @@ public class SymbolDescOptionsController{
 
     @FXML private IntegerField widthField;
     @FXML private IntegerField heightField;
+
+    @FXML private Button extendSizeLeftwardsButton;
+    @FXML private Button extendSizeRightwardsButton;
+    @FXML private Button extendSizeUpwardsButton;
+    @FXML private Button extendSizeDownwardsButton;
 
     @FXML private Button applyButton;
 
@@ -93,10 +100,30 @@ public class SymbolDescOptionsController{
         return heightProperty.getReadOnlyProperty();
     }
 
+    public void onLeftClick(EventHandler<ActionEvent> handler){
+        extendSizeLeftwardsButton.setOnAction(handler);
+    }
+
+    public void onRightClick(EventHandler<ActionEvent> handler){
+        extendSizeRightwardsButton.setOnAction(handler);
+    }
+
+    public void onUpClick(EventHandler<ActionEvent> handler){
+        extendSizeUpwardsButton.setOnAction(handler);
+    }
+
+    public void onDownClick(EventHandler<ActionEvent> handler){
+        extendSizeDownwardsButton.setOnAction(handler);
+    }
+
     public void disableControls(boolean disable){
         Stream.of(
                 widthField,
-                heightField
+                heightField,
+                extendSizeLeftwardsButton,
+                extendSizeDownwardsButton,
+                extendSizeRightwardsButton,
+                extendSizeUpwardsButton
         ).forEach(control -> control.setDisable(disable));
     }
 

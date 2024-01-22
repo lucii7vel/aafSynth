@@ -28,6 +28,7 @@ import jfxtras.styles.jmetro.Style;
 
 import java.nio.charset.Charset;
 import java.util.Optional;
+import java.util.function.BiFunction;
 import java.util.function.Predicate;
 
 public class PrimaryStageController{
@@ -111,6 +112,28 @@ public class PrimaryStageController{
             reloadSymbolPreview(charsetControl.selectedItemProperty().get());
         });
 
+        symbolDescOptionsController.onLeftClick(event -> {
+            executeEditAction(GlyphExtendLeftAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onRightClick(event -> {
+            executeEditAction(GlyphExtendRightAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onUpClick(event -> {
+            executeEditAction(GlyphExtendUpAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onDownClick(event -> {
+            executeEditAction(GlyphExtendDownAction::new);
+            event.consume();
+        });
+
+        //I REALLY HATE MYSELF
+
         charsetControl.selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             if(newVal!=null){
 
@@ -178,6 +201,11 @@ public class PrimaryStageController{
                     if(editImageAreaController.focusedProperty().get()) selectColor(event.getKeyEvent());
                 });
 
+    }
+
+    private void executeEditAction(BiFunction<FileAccessor, Integer, Action> actionFactory){
+        final short index = (short)charsetControl.getSelectedIndex();
+        glyphEditContext.executeAction(new EditGlyphAction(index, actionFactory.apply(glyphEditContext.getFileAccessor(), (int)index)));
     }
 
     private void reloadSymbolPreview(int index){

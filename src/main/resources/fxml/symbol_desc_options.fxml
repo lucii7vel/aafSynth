@@ -28,18 +28,39 @@
         </BorderPane>
     </AnchorPane>
 
-    <GridPane hgap="5" vgap="10">
+    <HBox>
+        <GridPane hgap="5" vgap="10">
 
-        <padding>
-            <Insets top="10" bottom="10" left="10" right="10"/>
-        </padding>
+            <padding>
+                <Insets top="10" bottom="10" left="10" right="10"/>
+            </padding>
 
-        <Label styleClass="info-label" text="%ui.labels.input.width" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1" disable="true"/>
-        <Label styleClass="info-label" text="%ui.labels.input.height" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1" disable="true"/>
+            <Label styleClass="info-label" text="%ui.labels.input.width" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <IntegerField fx:id="widthField" GridPane.rowIndex="0" GridPane.columnIndex="1" disable="true"/>
+            <Label styleClass="info-label" text="%ui.labels.input.height" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <IntegerField fx:id="heightField" GridPane.rowIndex="1" GridPane.columnIndex="1" disable="true"/>
 
-    </GridPane>
+        </GridPane>
+
+        <HBox spacing="5">
+
+            <padding>
+                <Insets top="10" bottom="10" left="10" right="10"/>
+            </padding>
+
+            <HBox alignment="CENTER">
+                <Button text="←" disable="true" fx:id="extendSizeLeftwardsButton"/>
+            </HBox>
+            <VBox spacing="10">
+                <Button text="↑" disable="true" fx:id="extendSizeUpwardsButton"/>
+                <Button text="↓" disable="true" fx:id="extendSizeDownwardsButton"/>
+            </VBox>
+            <HBox alignment="CENTER">
+                <Button text="→" disable="true" fx:id="extendSizeRightwardsButton"/>
+            </HBox>
+        </HBox>
+
+    </HBox>
 
     <HBox alignment="CENTER_RIGHT">
         <Button fx:id="applyButton" text="%ui.controls.button.apply" disable="true"/>
