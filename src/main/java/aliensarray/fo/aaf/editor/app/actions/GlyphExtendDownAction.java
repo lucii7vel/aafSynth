@@ -6,7 +6,7 @@ import aliensarray.fo.aaf.editor.app.FileAccessor;
 public class GlyphExtendDownAction extends GlyphExtendAction{
 
     public GlyphExtendDownAction(FileAccessor fileAccessor, int glyphIndex){
-        super(fileAccessor, glyphIndex, SymbolGlyph::extendDown);
+        super(fileAccessor, glyphIndex, SymbolGlyph::extendDown, 1);
     }
 
 }

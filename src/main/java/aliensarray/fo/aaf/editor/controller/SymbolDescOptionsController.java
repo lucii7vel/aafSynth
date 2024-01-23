@@ -20,9 +20,14 @@ public class SymbolDescOptionsController{
     @FXML private IntegerField heightField;
 
     @FXML private Button extendSizeLeftwardsButton;
+    @FXML private Button contractSizeLeftwardsButton;
     @FXML private Button extendSizeRightwardsButton;
+    @FXML private Button contractSizeRightwardsButton;
     @FXML private Button extendSizeUpwardsButton;
+    @FXML private Button contractSizeUpwardsButton;
     @FXML private Button extendSizeDownwardsButton;
+    @FXML private Button contractSizeDownwardsButton;
+    @FXML private Button switchControlsButton;
 
     @FXML private Button applyButton;
 
@@ -34,6 +39,9 @@ public class SymbolDescOptionsController{
 
     private final BooleanProperty widthChanged;
     private final BooleanProperty heightChanged;
+
+    private int extendSize;
+
     public SymbolDescOptionsController(){
         this.widthProperty = new ReadOnlyObjectWrapper<>();
         this.heightProperty = new ReadOnlyObjectWrapper<>();
@@ -82,6 +90,18 @@ public class SymbolDescOptionsController{
             this.heightProperty.set(this.heightFieldFormatter.getValue());
         });
 
+        this.switchControlsButton.setOnAction(event -> {
+            extendSizeDownwardsButton.setVisible(contractSizeDownwardsButton.isVisible());
+            extendSizeUpwardsButton.setVisible(contractSizeUpwardsButton.isVisible());
+            extendSizeRightwardsButton.setVisible(contractSizeRightwardsButton.isVisible());
+            extendSizeLeftwardsButton.setVisible(contractSizeLeftwardsButton.isVisible());
+            contractSizeDownwardsButton.setVisible(!contractSizeDownwardsButton.isVisible());
+            contractSizeUpwardsButton.setVisible(!contractSizeUpwardsButton.isVisible());
+            contractSizeLeftwardsButton.setVisible(!contractSizeLeftwardsButton.isVisible());
+            contractSizeRightwardsButton.setVisible(!contractSizeRightwardsButton.isVisible());
+            event.consume();
+        });
+
     }
 
     public void setWidth(int width){
@@ -100,20 +120,36 @@ public class SymbolDescOptionsController{
         return heightProperty.getReadOnlyProperty();
     }
 
-    public void onLeftClick(EventHandler<ActionEvent> handler){
+    public void onLeftExtend(EventHandler<ActionEvent> handler){
         extendSizeLeftwardsButton.setOnAction(handler);
     }
 
-    public void onRightClick(EventHandler<ActionEvent> handler){
+    public void onRightExtend(EventHandler<ActionEvent> handler){
         extendSizeRightwardsButton.setOnAction(handler);
     }
 
-    public void onUpClick(EventHandler<ActionEvent> handler){
+    public void onUpExtend(EventHandler<ActionEvent> handler){
         extendSizeUpwardsButton.setOnAction(handler);
     }
 
-    public void onDownClick(EventHandler<ActionEvent> handler){
+    public void onDownExtend(EventHandler<ActionEvent> handler){
         extendSizeDownwardsButton.setOnAction(handler);
+    }
+
+    public void onLeftContract(EventHandler<ActionEvent> handler){
+        contractSizeLeftwardsButton.setOnAction(handler);
+    }
+
+    public void onRightContract(EventHandler<ActionEvent> handler){
+        contractSizeRightwardsButton.setOnAction(handler);
+    }
+
+    public void onUpContract(EventHandler<ActionEvent> handler){
+        contractSizeUpwardsButton.setOnAction(handler);
+    }
+
+    public void onDownContract(EventHandler<ActionEvent> handler){
+        contractSizeDownwardsButton.setOnAction(handler);
     }
 
     public void disableControls(boolean disable){
@@ -121,9 +157,14 @@ public class SymbolDescOptionsController{
                 widthField,
                 heightField,
                 extendSizeLeftwardsButton,
+                contractSizeLeftwardsButton,
                 extendSizeDownwardsButton,
+                contractSizeDownwardsButton,
                 extendSizeRightwardsButton,
-                extendSizeUpwardsButton
+                contractSizeRightwardsButton,
+                extendSizeUpwardsButton,
+                contractSizeUpwardsButton,
+                switchControlsButton
         ).forEach(control -> control.setDisable(disable));
     }
 

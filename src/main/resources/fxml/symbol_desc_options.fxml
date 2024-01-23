@@ -49,14 +49,29 @@
             </padding>
 
             <HBox alignment="CENTER">
-                <Button text="←" disable="true" fx:id="extendSizeLeftwardsButton"/>
+                <StackPane>
+                    <Button text="←" disable="true" fx:id="extendSizeLeftwardsButton"/>
+                    <Button text="→" disable="true" fx:id="contractSizeLeftwardsButton" visible="false"/>
+                </StackPane>
             </HBox>
             <VBox spacing="10">
-                <Button text="↑" disable="true" fx:id="extendSizeUpwardsButton"/>
-                <Button text="↓" disable="true" fx:id="extendSizeDownwardsButton"/>
+                <StackPane>
+                    <Button text="↓" disable="true" fx:id="contractSizeUpwardsButton" visible="false"/>
+                    <Button text="↑" disable="true" fx:id="extendSizeUpwardsButton"/>
+                </StackPane>
+                <StackPane>
+                    <Button text="↑" disable="true" fx:id="contractSizeDownwardsButton" visible="false"/>
+                    <Button text="↓" disable="true" fx:id="extendSizeDownwardsButton"/>
+                </StackPane>
             </VBox>
             <HBox alignment="CENTER">
-                <Button text="→" disable="true" fx:id="extendSizeRightwardsButton"/>
+                <StackPane>
+                    <Button text="→" disable="true" fx:id="extendSizeRightwardsButton"/>
+                    <Button text="←" disable="true" fx:id="contractSizeRightwardsButton" visible="false"/>
+                </StackPane>
+            </HBox>
+            <HBox alignment="TOP_CENTER">
+                <Button text="↻" disable="true" fx:id="switchControlsButton"/>
             </HBox>
         </HBox>
 

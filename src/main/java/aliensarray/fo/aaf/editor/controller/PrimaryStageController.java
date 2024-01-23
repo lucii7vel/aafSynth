@@ -112,23 +112,43 @@ public class PrimaryStageController{
             reloadSymbolPreview(charsetControl.selectedItemProperty().get());
         });
 
-        symbolDescOptionsController.onLeftClick(event -> {
+        symbolDescOptionsController.onLeftExtend(event -> {
             executeEditAction(GlyphExtendLeftAction::new);
             event.consume();
         });
 
-        symbolDescOptionsController.onRightClick(event -> {
+        symbolDescOptionsController.onRightExtend(event -> {
             executeEditAction(GlyphExtendRightAction::new);
             event.consume();
         });
 
-        symbolDescOptionsController.onUpClick(event -> {
+        symbolDescOptionsController.onUpExtend(event -> {
             executeEditAction(GlyphExtendUpAction::new);
             event.consume();
         });
 
-        symbolDescOptionsController.onDownClick(event -> {
+        symbolDescOptionsController.onDownExtend(event -> {
             executeEditAction(GlyphExtendDownAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onLeftContract(event -> {
+            executeEditAction(GlyphContractLeftAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onRightContract(event -> {
+            executeEditAction(GlyphContractRightAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onDownContract(event -> {
+            executeEditAction(GlyphContractDownAction::new);
+            event.consume();
+        });
+
+        symbolDescOptionsController.onUpContract(event -> {
+            executeEditAction(GlyphContractUpAction::new);
             event.consume();
         });
 
