@@ -3,7 +3,7 @@ package aliensarray.fo.aaf.editor.app;
 import aliensarray.fo.aaf.AafFile;
 import aliensarray.fo.aaf.AafScanner;
 import aliensarray.fo.aaf.editor.app.actions.EditGlyphAction;
-import aliensarray.lucii7vel.listen2j.Event;
+import aliensarray.fo.aaf.editor.reactions.Event;
 
 import java.io.File;
 import java.io.IOException;

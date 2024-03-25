@@ -1,6 +1,6 @@
 package aliensarray.fo.aaf.editor.event;
 
-import aliensarray.lucii7vel.listen2j.Event;
+import aliensarray.fo.aaf.editor.reactions.Event;
 import javafx.scene.input.KeyEvent;
 
 public class HotKeyEvent extends Event{

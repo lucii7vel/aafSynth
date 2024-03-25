@@ -12,7 +12,7 @@ import aliensarray.fo.aaf.editor.controller.model.AppShortcuts;
 import aliensarray.fo.aaf.editor.data.ColorPalette;
 import aliensarray.fo.aaf.editor.event.HotKeyEvent;
 import aliensarray.fo.aaf.editor.util.AnyObjectFilter;
-import aliensarray.lucii7vel.listen2j.ReactionEngine;
+import aliensarray.fo.aaf.editor.reactions.ReactionEngine;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;

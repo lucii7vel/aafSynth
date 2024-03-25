@@ -1,3 +1,2 @@
 rootProject.name = 'aafSynth'
 includeBuild '../jaaflib'
-includeBuild '../Listen2J'
